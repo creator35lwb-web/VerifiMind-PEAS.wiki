@@ -1,0 +1,1 @@
+![alt](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/assets/branding/Banner%20with%20name%20VerifiMind%E2%84%A2%20PEAS%20-%20poster%20design.png)
