@@ -1,190 +1,196 @@
-# Welcome to VerifiMind PEAS
+<div align="center">
 
-**The Genesis Methodology for AI Concept Validation**
+<img src="https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/assets/branding/VerifiMind-PEAS-Icon.png?raw=true" alt="VerifiMind PEAS" width="150"/>
 
----
+# VerifiMind™ PEAS — Wiki
 
-## 🎯 What is VerifiMind PEAS?
+**The Trust Layer for the Agentic Web**
 
-VerifiMind PEAS is an **open-source AI concept validation framework** that uses a multi-agent methodology to assess the **innovation potential, ethical implications, and security risks** of AI applications before they're built.
+Multi-model AI validation that breaks through single-model bias and hallucination with structured, diverse perspectives under human direction.
 
-**Think of it as a "concept validator" that helps AI builders avoid costly mistakes and ethical pitfalls.**
+[![Version](https://img.shields.io/badge/Genesis-v3.1-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+[![MCP Server](https://img.shields.io/badge/MCP%20Server-Live-success)](https://verifimind.ysenseai.org)
+[![Landing Page](https://img.shields.io/badge/Landing%20Page-verifimind.io-cyan)](https://verifimind.io)
 
----
-
-## 🤖 The Trinity Agents
-
-VerifiMind PEAS uses three specialized AI agents working together:
-
-### 1. **X Intelligent** (Innovation Analyst)
-- Evaluates innovation potential and strategic value
-- Identifies market opportunities and competitive advantages
-- Assesses technical feasibility and scalability
-- **Score**: 0-10 (Innovation Score)
-
-### 2. **Z Guardian** (Ethics Guardian)
-- Evaluates ethical implications and Z-Protocol compliance
-- Identifies potential harms and discrimination risks
-- **Has VETO POWER** to stop harmful concepts
-- **Score**: 0-10 (Ethics Score)
-
-### 3. **CS Security** (Security Analyst)
-- Evaluates cybersecurity risks and vulnerabilities
-- Identifies attack vectors and security weaknesses
-- Recommends security mitigations
-- **Score**: 0-10 (Security Score)
+</div>
 
 ---
 
-## 📊 Validation Database
+## Overview
 
-**80+ AI concept validations** across 11 industry categories:
+VerifiMind™ PEAS (Prompt Engineering Attribution System) is a **validation-first methodology** for ethical and secure application development. It transforms your vision into validated, ethical, secure applications through systematic multi-model AI orchestration — from concept to deployment, with human-centered wisdom validation.
 
-| Category | Concepts | Avg Score | Approval Rate |
-|----------|----------|-----------|---------------|
-| Climate & Sustainability | 10 | 7.6/10 | 100% ⭐ |
-| Education | 4 | 7.5/10 | 100% |
-| Gaming & Entertainment | 10 | 7.3/10 | 70% |
-| Government & Public Services | 10 | 7.1/10 | 70% |
-| Developer Tools | 5 | 7.0/10 | 80% |
-| Social Media & Communication | 10 | 6.8/10 | 40% |
-| Fintech & Banking | 10 | 6.8/10 | 60% |
-| E-commerce & Retail | 10 | 6.7/10 | 40% |
-| Business & Productivity | 5 | 6.8/10 | 40% |
-| Healthcare & Wellness | 3 | 5.7/10 | 67% |
-| Creative Work | 3 | 6.9/10 | 33% |
-
-**Browse all validations**: [Validation Database](https://github.com/creator35lwb-web/VerifiMind-PEAS/tree/main/validation_archive/reports)
+Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orchestrates a council of specialized AI agents (the **X-Z-CS RefleXion Trinity**) under human direction to deliver objective, validated results.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Browse Existing Validations
-Explore our database of 80+ validated AI concepts to:
-- Get market insights
-- Learn from vetoed concepts
-- Find high-opportunity areas
-- Avoid ethical pitfalls
+### Connect via MCP (Recommended)
 
-**Start here**: [Validation Database](https://github.com/creator35lwb-web/VerifiMind-PEAS/tree/main/validation_archive/reports)
+**Claude Code** (Terminal):
+```bash
+claude mcp add -s user verifimind -- npx -y mcp-remote https://verifimind.ysenseai.org/mcp/
+```
 
-### 2. Understand the Methodology
-Learn how the Genesis Methodology works:
-- [Methodology Overview](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/README.md)
-- [X Agent Guide](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/reflexion-master-prompts-v1.1.md)
-- [Z Agent Guide](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/reflexion-master-prompts-v1.1.md)
-- [CS Agent Guide](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/reflexion-master-prompts-v1.1.md)
+**VS Code / Cursor** (`.vscode/mcp.json` or `.cursor/mcp.json`):
+```json
+{
+  "servers": {
+    "verifimind": {
+      "url": "https://verifimind.ysenseai.org/mcp/",
+      "transport": "streamable-http"
+    }
+  }
+}
+```
 
-### 3. Validate Your Own Concept
-Use the MCP server to validate your AI concept:
-- [How to Use](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/wiki/How-to-Use.md)
-- [Installation Guide](https://github.com/creator35lwb-web/VerifiMind-PEAS#installation)
+**Claude Desktop** (Config file):
+```json
+{
+  "mcpServers": {
+    "verifimind": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://verifimind.ysenseai.org/mcp/"]
+    }
+  }
+}
+```
 
-### 4. Contribute
-Help grow the validation database:
-- [Contributing Guide](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/CONTRIBUTING.md)
-- Submit your validations
-- Improve the methodology
+> **Important**: Use `streamable-http` transport and always include the trailing slash `/mcp/`.
+> Full troubleshooting: [MCP Server Troubleshooting Guide](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/MCP_Server_Troubleshooting_Guide.md)
 
----
+### Try the Demo
 
-## 🎊 Key Features
-
-### ✅ Rigorous Methodology
-- Multi-agent validation (X, Z, CS)
-- Chain of Thought reasoning
-- Prior reasoning integration
-- Trinity synthesis
-
-### 🛡️ Ethical Veto Power
-- Z Agent can veto harmful concepts
-- 6 ethical red lines defined
-- Z-Protocol compliance required
-- 20% of concepts vetoed (working!)
-
-### 🔓 Open Source
-- All code on GitHub
-- 80+ validations published
-- Methodology documented
-- Community-driven
-
-### 🌍 Real Market Insights
-- 11 industry categories
-- 240+ agent analyses
-- Approval rates by category
-- Risk assessments
+- **Wisdom Canvas**: [HuggingFace Space](https://huggingface.co/spaces/YSenseAI/verifimind-peas)
+- **Health Check**: [verifimind.ysenseai.org/health](https://verifimind.ysenseai.org/health)
 
 ---
 
-## 📚 Documentation
+## The Genesis Methodology (5-Step Process)
 
-- **[Methodology](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/wiki/Methodology.md)** - How the Genesis Methodology works
-- **[Agent Guides](https://github.com/creator35lwb-web/VerifiMind-PEAS/tree/main/docs/methodology)** - Detailed agent documentation
-- **[Validation Database](https://github.com/creator35lwb-web/VerifiMind-PEAS/tree/main/validation_archive/reports)** - Browse all 80+ validations
-- **[How to Use](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/wiki/How-to-Use.md)** - Step-by-step usage guide
-- **[Contributing](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/CONTRIBUTING.md)** - How to contribute
-- **[Case Studies](https://github.com/creator35lwb-web/VerifiMind-PEAS/tree/main/examples)** - Deep dives into validations
-- **[FAQ](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/categories/q-a)** - Common questions
+The Genesis Prompt Engineering Methodology is a systematic 5-step process for multi-model AI validation:
+
+| Step | Name | Description |
+|------|------|-------------|
+| 1 | **Initial Conceptualization** | Human defines the problem; AI generates initial concepts |
+| 2 | **Critical Scrutiny** | Multiple AI models validate and challenge each other |
+| 3 | **External Validation** | Independent AI analysis confirms systematic approach |
+| 4 | **Synthesis** | Human orchestrates the final synthesis |
+| 5 | **Iteration** | Recursive refinement and continuous improvement |
 
 ---
 
-## 🎯 Use Cases
+## The X-Z-CS RefleXion Trinity
+
+VerifiMind PEAS uses three specialized AI agents, each with a distinct role:
+
+| Agent | Role | Model | Purpose |
+|-------|------|-------|---------|
+| **X** (Analyst) | Market Intelligence | Perplexity Sonar | Real-time research, competitive analysis, market validation |
+| **Z** (Guardian) | Ethics & Safety | Claude | Ethical review, Z-Protocol compliance, veto power |
+| **CS** (Security) | Security Validator | Gemini 2.5-flash | 4-Stage Security Verification Protocol (Genesis v3.1) |
+
+### CS Agent v3.1: 4-Stage Security Verification Protocol
+
+Every security finding passes through a mandatory pipeline:
+
+1. **Detection** — Automated scanning identifies potential findings
+2. **Self-Examination** — Every finding argued FOR and AGAINST before escalation
+3. **Severity Rating** — CRITICAL / HIGH / MEDIUM / LOW with confidence scoring
+4. **Human Review** — Human oversight is always the final stage
+
+Full protocol: [`docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md)
+
+---
+
+## MCP Tools (10 Total)
+
+### Core Validation Tools (4)
+| Tool | Description |
+|------|-------------|
+| `consult_agent_x` | Market intelligence and competitive analysis |
+| `consult_agent_z` | Ethical review with Z-Protocol compliance |
+| `consult_agent_cs` | Security assessment with 4-Stage Protocol |
+| `run_full_trinity` | Complete X-Z-CS validation pipeline |
+
+### Template Library Tools (6)
+| Tool | Description |
+|------|-------------|
+| `list_templates` | Browse 19 pre-built prompt templates |
+| `get_template` | Retrieve a specific template |
+| `fill_template` | Fill template with custom variables |
+| `list_template_categories` | Browse template categories |
+| `search_templates` | Search templates by keyword |
+| `get_template_usage_examples` | Get usage examples |
+
+---
+
+## Verified Metrics
+
+| Metric | Value |
+|--------|-------|
+| **Verified Consultation Hours** | 1,190+ (all-time) |
+| **Total Users** | 530+ |
+| **MCP Integration Rate** | 85%+ |
+| **MCP Tools** | 10 (4 core + 6 template) |
+| **Prompt Templates** | 19 pre-built |
+| **Days of Development** | 87+ |
+
+---
+
+## Platforms & Access
+
+| Platform | Type | Link | Status |
+|----------|------|------|--------|
+| **GCP Cloud Run** | Production API | [verifimind.ysenseai.org](https://verifimind.ysenseai.org) | ✅ LIVE |
+| **Official MCP Registry** | Registry | [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/?q=verifimind) | ✅ LISTED |
+| **Landing Page** | Showcase | [verifimind.io](https://verifimind.io) | ✅ LIVE |
+| **HuggingFace** | Demo | [YSenseAI/verifimind-peas](https://huggingface.co/spaces/YSenseAI/verifimind-peas) | ✅ LIVE |
+
+---
+
+## Use Cases
 
 ### For AI Builders
-- Validate concepts before building
-- Identify ethical risks early
-- Get security recommendations
-- Avoid costly mistakes
+Validate concepts before building. Identify ethical risks early. Get security recommendations. Avoid costly mistakes.
 
 ### For Investors
-- Assess AI startup risks
-- Evaluate ethical implications
-- Understand market potential
-- Due diligence support
+Assess AI startup risks. Evaluate ethical implications. Understand market potential. Due diligence support.
 
 ### For Researchers
-- Study AI ethics in practice
-- Analyze validation patterns
-- Contribute to methodology
-- Publish findings
+Study AI ethics in practice. Analyze validation patterns. Contribute to methodology. Publish findings.
 
 ### For Policymakers
-- Understand AI risks
-- Inform regulation
-- Identify harmful patterns
-- Support responsible AI
+Understand AI risks. Inform regulation. Identify harmful patterns. Support responsible AI.
 
 ---
 
-## 📊 Stats
+## Publications & Citations
 
-- **80+ validations** completed
-- **11 industry categories** covered
-- **240+ agent analyses** generated
-- **20% veto rate** (Z Agent working!)
-- **100% approval** in Climate & Sustainability
-- **Open source** and community-driven
+| Publication | DOI |
+|-------------|-----|
+| **Genesis v2.0 White Paper** | [10.5281/zenodo.17972751](https://doi.org/10.5281/zenodo.17972751) |
+| **MACP & LEP Protocol** | [10.5281/zenodo.18504478](https://doi.org/10.5281/zenodo.18504478) |
 
 ---
 
-## 🤝 Community
+## Part of the YSenseAI™ Ecosystem
 
-- **GitHub**: [VerifiMind-PEAS](https://github.com/creator35lwb-web/VerifiMind-PEAS)
-- **Discussions**: [GitHub Discussions](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)
-- **Issues**: [Report Issues](https://github.com/creator35lwb-web/VerifiMind-PEAS/issues)
-- **Smithery**: [MCP Server Listing](https://smithery.ai/server/creator35lwb-web/verifimind-peas)
+VerifiMind™ PEAS is the **validation engine** within the broader [YSenseAI™](https://github.com/creator35lwb-web/YSense-AI-Attribution-Infrastructure) ecosystem — an ethical AI attribution infrastructure that ensures consent, transparency, and fair compensation in AI-generated content.
 
 ---
 
-## 🚀 Get Started
+## Community
 
-1. **Browse** the [Validation Database](https://github.com/creator35lwb-web/VerifiMind-PEAS/tree/main/validation_archive/reports)
-2. **Learn** the [Methodology](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/wiki/Methodology.md)
-3. **Install** the [MCP Server](https://github.com/creator35lwb-web/VerifiMind-PEAS#installation)
-4. **Validate** your AI concept
-5. **Contribute** back to the community
+- **GitHub Discussions**: [Ask questions, share ideas](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)
+- **Issues**: [Report bugs or request features](https://github.com/creator35lwb-web/VerifiMind-PEAS/issues)
+- **X (Twitter)**: [@creator35lwb](https://x.com/creator35lwb)
 
 ---
 
-**Let's build responsible AI together!** 🌟
+## License
+
+MIT License — See [LICENSE](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/LICENSE) for details.
+
+*© 2025-2026 YSenseAI™ | VerifiMind™ PEAS*
