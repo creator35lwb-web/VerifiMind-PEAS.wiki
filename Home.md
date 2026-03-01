@@ -8,11 +8,29 @@
 
 Multi-model AI validation that breaks through single-model bias and hallucination with structured, diverse perspectives under human direction.
 
-[![Version](https://img.shields.io/badge/Genesis-v3.1-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+[![Version](https://img.shields.io/badge/Version-v0.4.5_BYOK_Live-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-Live-success)](https://verifimind.ysenseai.org)
 [![Landing Page](https://img.shields.io/badge/Landing%20Page-verifimind.io-cyan)](https://verifimind.io)
 
+*Last Updated: March 1, 2026 — W09 Metrics + v0.4.5 BYOK Live*
+
 </div>
+
+---
+
+## Quick Navigation
+
+| Page | Description |
+|------|-------------|
+| **[Home](Home)** | Overview, metrics, and quick start |
+| **[Genesis Methodology](Genesis-Methodology)** | The 5-step validation process |
+| **[AI Council](AI-Council)** | Agent roles, models, and orchestration |
+| **[MCP Tools Reference](MCP-Tools-Reference)** | All 10 tools with usage examples |
+| **[BYOK Guide](BYOK-Guide)** | Bring Your Own Key — per-tool-call provider override |
+| **[Installation](Installation)** | Setup for Claude, Cursor, and other MCP clients |
+| **[Metrics Dashboard](Metrics-Dashboard)** | Verified engagement data and growth trends |
+| **[Roadmap](Roadmap)** | Development timeline and future plans |
+| **[Publications](Publications)** | White papers, DOIs, and citations |
 
 ---
 
@@ -20,7 +38,9 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 
 VerifiMind™ PEAS (Prompt Engineering Attribution System) is a **validation-first methodology** for ethical and secure application development. It transforms your vision into validated, ethical, secure applications through systematic multi-model AI orchestration — from concept to deployment, with human-centered wisdom validation.
 
-Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orchestrates a council of specialized AI agents (the **X-Z-CS RefleXion Trinity**) under human direction to deliver objective, validated results.
+Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orchestrates a council of specialized AI agents (the **AI Council**) under human direction to deliver objective, validated results.
+
+> **"The methodology is free. The convenience is optional."** — The Genesis Prompt Engineering Methodology is free and open-source forever. Education is free, but consultation and management is personalized.
 
 ---
 
@@ -81,15 +101,20 @@ The Genesis Prompt Engineering Methodology is a systematic 5-step process for mu
 
 ---
 
-## The X-Z-CS RefleXion Trinity
+## The AI Council: Multi-Model Orchestration
 
-VerifiMind PEAS uses three specialized AI agents, each with a distinct role:
+VerifiMind PEAS uses four specialized AI agents, each with a distinct role:
 
-| Agent | Role | Model | Purpose |
-|-------|------|-------|---------|
-| **X** (Analyst) | Market Intelligence | Perplexity Sonar | Real-time research, competitive analysis, market validation |
-| **Z** (Guardian) | Ethics & Safety | Claude | Ethical review, Z-Protocol compliance, veto power |
-| **CS** (Security) | Security Validator | Gemini 2.5-flash | 4-Stage Security Verification Protocol (Genesis v3.1) |
+| Agent | Role | Default Model | Purpose |
+|-------|------|---------------|--------|
+| **Y** (Innovator) | Creative Strategy | Gemini 2.5 Flash | Generates creative concepts and strategic insights |
+| **X** (Analyst) | Critical Analysis | Gemini 2.5 Flash | Provides critical analysis and identifies weaknesses |
+| **Z** (Guardian) | Ethics & Safety | Gemini 2.5 Flash | Ensures ethical compliance, Z-Protocol, veto power |
+| **CS** (Validator) | External Validation | Gemini 2.5 Flash | Validates claims against external evidence |
+
+With **BYOK (v0.4.5+)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. Supported providers: Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI.
+
+See the [BYOK Guide](BYOK-Guide) for details.
 
 ### CS Agent v3.1: 4-Stage Security Verification Protocol
 
@@ -126,16 +151,24 @@ Full protocol: [`docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md`](https://githu
 
 ---
 
-## Verified Metrics
+## Verified Metrics (W09 — March 1, 2026)
 
-| Metric | Value |
-|--------|-------|
-| **Verified Consultation Hours** | 1,190+ (all-time) |
-| **Total Users** | 530+ |
-| **MCP Integration Rate** | 85%+ |
-| **MCP Tools** | 10 (4 core + 6 template) |
-| **Prompt Templates** | 19 pre-built |
-| **Days of Development** | 87+ |
+| Metric | Value | Notes |
+|--------|-------|-------|
+| **Value Confirmation Rate** | **94.6%** | Primary KPI — 940/994 sessions confirmed |
+| **Verified Engagement Window** | 1,729.5 hours | All-time, owner IP scrubbed |
+| **Total Users** | 754 | +14% growth |
+| **Weekly Active Users** | 165 | Stable |
+| **MCP Integration Rate** | 77.6% | Dominant channel |
+| **Multi-Provider Support** | 7+ providers | Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI |
+| **MCP Tools** | 10 (4 core + 6 template) | |
+| **Prompt Templates** | 19 pre-built | |
+| **Automated Tests** | 175 | CI/CD pipeline |
+| **Days of Development** | 87+ | Since December 2025 |
+
+*Source: COO-AY Report 027, verified via GCP Cloud Run logs with owner IP scrubbing methodology.*
+
+See the [Metrics Dashboard](Metrics-Dashboard) for weekly trends and detailed breakdowns.
 
 ---
 
@@ -145,8 +178,10 @@ Full protocol: [`docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md`](https://githu
 |----------|------|------|--------|
 | **GCP Cloud Run** | Production API | [verifimind.ysenseai.org](https://verifimind.ysenseai.org) | ✅ LIVE |
 | **Official MCP Registry** | Registry | [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/?q=verifimind) | ✅ LISTED |
-| **Landing Page** | Showcase | [verifimind.io](https://verifimind.io) | ✅ LIVE |
-| **HuggingFace** | Demo | [YSenseAI/verifimind-peas](https://huggingface.co/spaces/YSenseAI/verifimind-peas) | ✅ LIVE |
+| **Landing Page** | Showcase | [verifimind.io](https://verifimind.io) / [verifimind.ysenseai.org](https://verifimind.ysenseai.org) | ✅ LIVE |
+| **HuggingFace** | Demo | [YSenseAI/wisdom-canvas](https://huggingface.co/spaces/YSenseAI/wisdom-canvas) | ✅ LIVE |
+| **Zenodo** | DOI Archive | [10.5281/zenodo.17645665](https://doi.org/10.5281/zenodo.17645665) | ✅ Published |
+| **YSenseAI Journey** | Dev Journey | [journey.ysenseai.org](https://journey.ysenseai.org) | ✅ LIVE |
 
 ---
 
@@ -177,13 +212,21 @@ Understand AI risks. Inform regulation. Identify harmful patterns. Support respo
 
 ## Part of the YSenseAI™ Ecosystem
 
-VerifiMind™ PEAS is the **validation engine** within the broader [YSenseAI™](https://github.com/creator35lwb-web/YSense-AI-Attribution-Infrastructure) ecosystem — an ethical AI attribution infrastructure that ensures consent, transparency, and fair compensation in AI-generated content.
+VerifiMind™ PEAS is the **validation engine** within the broader [YSenseAI™](https://ysenseai.org) ecosystem — an ethical AI attribution infrastructure that ensures consent, transparency, and fair compensation in AI-generated content.
+
+| Project | Role | Link |
+|---------|------|------|
+| **YSenseAI™** | Ecosystem Hub | [ysenseai.org](https://ysenseai.org) |
+| **VerifiMind™ PEAS** | Validation Engine | [verifimind.ysenseai.org](https://verifimind.ysenseai.org) |
+| **RoleNoteAI** | Story Platform | [rolenoteai.ysenseai.org](https://rolenoteai.ysenseai.org) |
+| **YSenseAI Journey** | Development Journey | [journey.ysenseai.org](https://journey.ysenseai.org) |
 
 ---
 
 ## Community
 
 - **GitHub Discussions**: [Ask questions, share ideas](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)
+- **Announcements**: [Discussion #58 — v0.4.5 BYOK + W09 Metrics](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/58)
 - **Issues**: [Report bugs or request features](https://github.com/creator35lwb-web/VerifiMind-PEAS/issues)
 - **X (Twitter)**: [@creator35lwb](https://x.com/creator35lwb)
 

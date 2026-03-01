@@ -1,1 +1,3 @@
-![alt](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/assets/branding/Banner%20with%20name%20VerifiMind%E2%84%A2%20PEAS%20-%20poster%20design.png)
+---
+
+*© 2025-2026 [YSenseAI™](https://ysenseai.org) | [VerifiMind™ PEAS](https://verifimind.ysenseai.org) v0.4.5 | [GitHub](https://github.com/creator35lwb-web/VerifiMind-PEAS) | [MIT License](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/LICENSE)*
