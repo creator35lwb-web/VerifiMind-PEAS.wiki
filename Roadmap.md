@@ -6,7 +6,20 @@
 
 ---
 
-## Current: v0.4.5 BYOK Live ✅
+## Current: v0.5.0 Foundation ✅
+
+Released March 1, 2026 — [PR #60](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/60) | Z-Protocol Approved (9.2/10)
+
+- **SessionContext tracing**: 8-char `_session_id` correlation token per Trinity run
+- **Error handling v2**: `build_error_response()` for structured, consistent errors
+- **Health endpoint v2**: `health_version: 2` with session tracking and BYOK status
+- **Smithery removal**: Fully self-hosted on GCP Cloud Run (zero external dependencies)
+- **BYOK hardening**: Retry logic, graceful degradation, provider health checks
+- **205 tests, 55.1% coverage**: Up from 175 tests at 53.6%
+- **docs/BYOK_GUIDE.md** and **docs/SECURITY_SPEC.md** shipped
+- **MIGRATION.md**: Smithery → direct connection guide
+
+### Previous: v0.4.5 BYOK Live ✅
 
 Released February 28, 2026 — [PR #55](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/55)
 
@@ -14,24 +27,6 @@ Released February 28, 2026 — [PR #55](https://github.com/creator35lwb-web/Veri
 - Auto-detect key format (gsk_ → Groq, sk-ant- → Anthropic, sk- → OpenAI)
 - 7+ provider support (Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI)
 - Triple-validated (Manus AI 6/6, Claude Code 6/6, CI 175 tests)
-
----
-
-## Next: v0.5.0 Foundation (Q1 2026)
-
-The foundation release focuses on architectural robustness and production hardening.
-
-| Feature | Description | Priority |
-|---------|-------------|----------|
-| BYOK Hardening | Rate limiting per BYOK key, error normalization, usage telemetry | P0 |
-| BaseAgent Refactor | ADK-inspired modular agent architecture | P0 |
-| Error Handling v2 | Structured error codes, retry logic, circuit breakers | P0 |
-| Health Endpoint v2 | Dependency checks, uptime, response latency | P1 |
-| Test Suite Expansion | 200+ tests, 60%+ coverage | P1 |
-| Security Specification | Programmatic safety callbacks (from documented to enforced) | P1 |
-| Smithery Migration Docs | Post-sunset guidance for users migrating from Smithery hosting | P2 |
-
-**ADK Lessons Absorbed:** Modular agents, MCP tool abstraction, session state management, observability (OpenTelemetry).
 
 ---
 
@@ -64,6 +59,7 @@ The FLYWHEEL TEAM has defined 5 conditions that must be met before creating a se
 
 | Version | Date | Key Changes |
 |---------|------|-------------|
+| v0.5.0 | Mar 1, 2026 | Foundation: SessionContext, error handling v2, health v2, Smithery removal, 205 tests |
 | v0.4.5 | Feb 28, 2026 | BYOK Live, per-tool-call provider override, 7+ providers |
 | v0.4.4 | Feb 27, 2026 | Version bump, favicon 48x48, base64 C-S-P fix |
 | v0.4.3 | Feb 26, 2026 | Multi-model trinity, Y-Agent addition |

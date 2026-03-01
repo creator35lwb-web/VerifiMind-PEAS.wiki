@@ -8,11 +8,11 @@
 
 Multi-model AI validation that breaks through single-model bias and hallucination with structured, diverse perspectives under human direction.
 
-[![Version](https://img.shields.io/badge/Version-v0.4.5_BYOK_Live-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+[![Version](https://img.shields.io/badge/Version-v0.5.0_Foundation-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-Live-success)](https://verifimind.ysenseai.org)
 [![Landing Page](https://img.shields.io/badge/Landing%20Page-verifimind.io-cyan)](https://verifimind.io)
 
-*Last Updated: March 1, 2026 — W09 Metrics + v0.4.5 BYOK Live*
+*Last Updated: March 1, 2026 — v0.5.0 Foundation Deployed + W09 Metrics*
 
 </div>
 
@@ -112,7 +112,7 @@ VerifiMind PEAS uses four specialized AI agents, each with a distinct role:
 | **Z** (Guardian) | Ethics & Safety | Gemini 2.5 Flash | Ensures ethical compliance, Z-Protocol, veto power |
 | **CS** (Validator) | External Validation | Gemini 2.5 Flash | Validates claims against external evidence |
 
-With **BYOK (v0.4.5+)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. Supported providers: Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI.
+With **BYOK (v0.4.5+, hardened in v0.5.0)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. v0.5.0 adds retry logic, graceful degradation for invalid keys, and provider health checks. Supported providers: Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI.
 
 See the [BYOK Guide](BYOK-Guide) for details.
 
@@ -163,10 +163,10 @@ Full protocol: [`docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md`](https://githu
 | **Multi-Provider Support** | 7+ providers | Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI |
 | **MCP Tools** | 10 (4 core + 6 template) | |
 | **Prompt Templates** | 19 pre-built | |
-| **Automated Tests** | 175 | CI/CD pipeline |
+| **Automated Tests** | 205 | CI/CD pipeline (55.1% coverage) |
 | **Days of Development** | 87+ | Since December 2025 |
 
-*Source: COO-AY Report 027, verified via GCP Cloud Run logs with owner IP scrubbing methodology.*
+*Source: COO-AY Report 027, verified via GCP Cloud Run logs with owner IP scrubbing methodology. Server version: v0.5.0 Foundation (deployed Mar 1, 2026).*
 
 See the [Metrics Dashboard](Metrics-Dashboard) for weekly trends and detailed breakdowns.
 
@@ -227,6 +227,7 @@ VerifiMind™ PEAS is the **validation engine** within the broader [YSenseAI™]
 
 - **GitHub Discussions**: [Ask questions, share ideas](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)
 - **Announcements**: [Discussion #58 — v0.4.5 BYOK + W09 Metrics](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/58)
+- **v0.5.0 Foundation**: [PR #60](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/60) — Z-Protocol approved (9.2/10)
 - **Issues**: [Report bugs or request features](https://github.com/creator35lwb-web/VerifiMind-PEAS/issues)
 - **X (Twitter)**: [@creator35lwb](https://x.com/creator35lwb)
 
