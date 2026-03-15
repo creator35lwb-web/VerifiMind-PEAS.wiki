@@ -2,13 +2,53 @@
 
 *Development timeline and future plans for VerifiMind™ PEAS*
 
-*Last Updated: March 1, 2026*
+*Last Updated: March 16, 2026*
 
 ---
 
-## Current: v0.5.0 Foundation ✅
+## Current: v0.5.5 Trinity Baseline ✅
 
-Released March 1, 2026 — [PR #60](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/60) | Z-Protocol Approved (9.2/10)
+Released March 13, 2026 — 208 tests
+
+- **TrinitySynthesis schema fix**: 3 regression tests added
+- **Phase 47 Ground Truth**: Forensic metric correction (2,100+ hours, 63.7% VCR, 1,200+ users)
+- Builds on the complete v0.5.x stability series (v0.5.0–v0.5.4)
+
+### v0.5.4 — X Agent v4.3 ✅
+
+Released March 12, 2026
+
+- **Creator-centric bias fix**: Removed VerifiMind self-promotion from X Agent output
+- Added `founder_summary` plain-language layer
+- Added `research_prompts` (Perplexity/Grok bridge)
+
+### v0.5.3 — Token Ceiling Monitor ✅
+
+Released March 10, 2026
+
+- **Token Ceiling Monitor**: Proactive token usage tracking
+- 404 retention fix for improved user experience
+- Smithery server-card metadata update
+
+### v0.5.2 — Genesis v4.2 "Sentinel-Verified" ✅
+
+Released March 9, 2026
+
+- **Genesis v4.2 "Sentinel-Verified"**: Forced citations in all agent outputs
+- **MACP v2.2 "Identity"**: Multi-Agent Communication Protocol identity model
+- L Blind Test: 11/11 perfect score
+
+### v0.5.1 — Z-Protocol v1.1 + CS v1.1 "Sentinel" ✅
+
+Released March 7, 2026
+
+- **Z-Protocol v1.1**: Enhanced ethical review framework
+- **CS v1.1 "Sentinel"**: 21 security frameworks, 6-stage pipeline
+- OWASP Agentic AI alignment
+
+### v0.5.0 — Foundation ✅
+
+Released March 1, 2026 — [PR #60](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/60) | [Discussion #62](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/62) | Z-Protocol Approved (9.2/10)
 
 - **SessionContext tracing**: 8-char `_session_id` correlation token per Trinity run
 - **Error handling v2**: `build_error_response()` for structured, consistent errors
@@ -19,9 +59,9 @@ Released March 1, 2026 — [PR #60](https://github.com/creator35lwb-web/VerifiMi
 - **docs/BYOK_GUIDE.md** and **docs/SECURITY_SPEC.md** shipped
 - **MIGRATION.md**: Smithery → direct connection guide
 
-### Previous: v0.4.5 BYOK Live ✅
+### v0.4.5 — BYOK Live ✅
 
-Released February 28, 2026 — [PR #55](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/55)
+Released February 28, 2026 — [PR #55](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/55) | [Discussion #58](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/58)
 
 - Per-tool-call BYOK with ephemeral provider factory
 - Auto-detect key format (gsk_ → Groq, sk-ant- → Anthropic, sk- → OpenAI)
@@ -45,24 +85,32 @@ Released February 28, 2026 — [PR #55](https://github.com/creator35lwb-web/Veri
 
 The FLYWHEEL TEAM has defined 5 conditions that must be met before creating a separate quad-cli repository:
 
-1. v0.5.0 Foundation complete and stable
+1. v0.5.0 Foundation complete and stable ✅
 2. Proven BYOK adoption (>20 active BYOK users)
 3. Community demand for CLI interface validated
 4. Core engine extracted as shared module (v0.6.0)
 5. Security specification inherited from v0.5.0
 
-**Priority chain:** v0.5.0 Foundation → v0.5.x Stability → v0.6.0 Agent Skills → v0.7.0 MCP App → v0.8.0+ Quad CLI
+**Priority chain:** v0.5.0 Foundation ✅ → v0.5.x Stability (in progress) → v0.6.0 Agent Skills → v0.7.0 MCP App → v0.8.0+ Quad CLI
 
 ---
 
-## Version History
+## Complete Version History
 
 | Version | Date | Key Changes |
 |---------|------|-------------|
-| v0.5.0 | Mar 1, 2026 | Foundation: SessionContext, error handling v2, health v2, Smithery removal, 205 tests |
-| v0.4.5 | Feb 28, 2026 | BYOK Live, per-tool-call provider override, 7+ providers |
-| v0.4.4 | Feb 27, 2026 | Version bump, favicon 48x48, base64 C-S-P fix |
-| v0.4.3 | Feb 26, 2026 | Multi-model trinity, Y-Agent addition |
+| **v0.5.5** | Mar 13, 2026 | **Trinity Baseline**: TrinitySynthesis schema fix, 3 regression tests, 208 tests |
+| **v0.5.4** | Mar 12, 2026 | **X Agent v4.3**: creator-centric bias fix, founder_summary, research_prompts |
+| **v0.5.3** | Mar 10, 2026 | **Token Ceiling Monitor**, 404 retention fix, Smithery server-card |
+| **v0.5.2** | Mar 9, 2026 | **Genesis v4.2 "Sentinel-Verified"**: forced citations, MACP v2.2 "Identity", L Blind Test 11/11 |
+| **v0.5.1** | Mar 7, 2026 | **Z-Protocol v1.1 + CS v1.1 "Sentinel"**: 21 frameworks, 6-stage, OWASP Agentic AI |
+| **v0.5.0** | Mar 1, 2026 | **Foundation**: SessionContext, error handling v2, health v2, Smithery removal, 205 tests |
+| **v0.4.5** | Feb 28, 2026 | **BYOK Live**: per-tool-call provider override, auto-detect key format, triple-validated |
+| **v0.4.4** | Feb 27, 2026 | Multi-Model Trinity (`_overall_quality: "full"`), X=Gemini, Z/CS=Groq |
+| **v0.4.3** | Feb 27, 2026 | C-S-P pipeline, system notice, robust JSON extraction |
+| **v0.4.2** | Feb 26, 2026 | Mock mode resolved, transparent disclosure, CodeQL 13→0 |
+| Genesis v3.1 | Feb 2026 | CS Agent 4-Stage Verification Protocol, zero code changes |
+| **v0.4.1** | Feb 14, 2026 | Markdown-first output, Smithery URL removal, PDF deprecated |
 | v0.4.0 | Feb 2026 | Streamable-HTTP transport, GCP Cloud Run migration |
 | v0.3.5 | Feb 2026 | Input sanitization, prompt injection detection |
 | v0.3.0 | Jan 2026 | X-Z-CS RefleXion Trinity |
