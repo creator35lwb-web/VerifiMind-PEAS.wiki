@@ -2,13 +2,13 @@
 
 *Verified engagement data and growth trends for VerifiMind™ PEAS*
 
-*Last Updated: March 16, 2026 — Phase 47 Ground Truth (Report 056)*
+*Last Updated: March 17, 2026 — Phase 47 Ground Truth (Report 056) | [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97)*
 
 ---
 
 ## Phase 47 Ground Truth Correction
 
-> **Transparency Note (Mar 15, 2026):** COO AY's Phase 47 forensic audit identified duplicate session counting in earlier reports (W09 through W12). All metrics on this page now reflect the **forensically verified Ground Truth baseline** — scrapers excluded, bot sessions deduplicated, conservative rounding applied. Previous reports overstated engagement hours (4,000+ → 2,100+) and VCR (84.5% → 63.7%). User count actually *increased* after deduplication (1,088 → 1,281) due to removal of bot sessions that inflated session counts without representing real users. We believe honest self-correction builds stronger credibility than inflated numbers.
+> **Transparency Note (Mar 15, 2026):** COO AY's Phase 47 forensic audit identified duplicate session counting in earlier reports (W09 through W12). All metrics on this page now reflect the **forensically verified Ground Truth baseline** — scrapers excluded, bot sessions deduplicated, conservative rounding applied. Previous reports overstated engagement hours (4,000+ → 2,100+) and VCR (84.5% → 63.7%). User count actually *increased* after deduplication (1,088 → 1,281) due to removal of bot sessions that inflated session counts without representing real users. We believe honest self-correction builds stronger credibility than inflated numbers. Full announcement: [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97).
 
 ---
 

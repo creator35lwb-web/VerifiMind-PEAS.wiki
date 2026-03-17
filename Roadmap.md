@@ -2,7 +2,7 @@
 
 *Development timeline and future plans for VerifiMind™ PEAS*
 
-*Last Updated: March 16, 2026*
+*Last Updated: March 17, 2026 | [Phase 47 Ground Truth Announcement](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97)*
 
 ---
 
@@ -11,7 +11,7 @@
 Released March 13, 2026 — 208 tests
 
 - **TrinitySynthesis schema fix**: 3 regression tests added
-- **Phase 47 Ground Truth**: Forensic metric correction (2,100+ hours, 63.7% VCR, 1,200+ users)
+- **Phase 47 Ground Truth**: Forensic metric correction (2,100+ hours, 63.7% VCR, 1,200+ users) — [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97)
 - Builds on the complete v0.5.x stability series (v0.5.0–v0.5.4)
 
 ### v0.5.4 — X Agent v4.3 ✅
