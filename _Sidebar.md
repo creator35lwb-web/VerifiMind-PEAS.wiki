@@ -4,6 +4,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [BYOK Guide](BYOK-Guide)
+- [🆕 Early Adopter Program](Early-Adopter-Program)
 
 **Methodology**
 - [Genesis Methodology](Genesis-Methodology)
