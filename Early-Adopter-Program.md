@@ -1,4 +1,4 @@
-# Early Adopter Program — v0.5.6 "Gateway"
+# Early Adopter Program — v0.5.12 "Polar Integration"
 
 > **Join the VerifiMind™ PEAS Early Adopter program and get 3 months free access to v0.6.0-Beta when it launches.**
 
@@ -54,7 +54,7 @@ curl -X POST https://verifimind.ysenseai.org/early-adopters/register \
 |-------|------|-------------|
 | `email` | string | Your email address |
 | `tc_accepted` | boolean | Must be `true` — you accept the Terms & Conditions v1.0 |
-| `privacy_acknowledged` | boolean | Must be `true` — you acknowledge the Privacy Policy v1.0 |
+| `privacy_acknowledged` | boolean | Must be `true` — you acknowledge the Privacy Policy v2.0 |
 
 **Optional fields:**
 
@@ -149,7 +149,7 @@ curl -X POST https://verifimind.ysenseai.org/early-adopters/optout/{your-uuid} \
 - PII fields (email, name) are nullified immediately
 - Full record is purged within **7 business days**
 - Your UUID will no longer grant EA benefits after deletion completes
-- The free Trinity validation tier (v0.5.5+) remains available without registration
+- The free Trinity validation tier (v0.5.12+) remains available without registration
 
 ---
 
@@ -157,7 +157,7 @@ curl -X POST https://verifimind.ysenseai.org/early-adopters/optout/{your-uuid} \
 
 | Document | Link |
 |----------|------|
-| Privacy Policy v1.0 | [verifimind.ysenseai.org/privacy](https://verifimind.ysenseai.org/privacy) |
+| Privacy Policy v2.0 | [verifimind.ysenseai.org/privacy](https://verifimind.ysenseai.org/privacy) |
 | Terms & Conditions v1.0 | [verifimind.ysenseai.org/terms](https://verifimind.ysenseai.org/terms) |
 
 ---
@@ -190,10 +190,10 @@ Storage: Google Cloud Firestore (GCP project `ysense-platform-v4-1`)
 
 ## Announcement
 
-Read the v0.5.6 "Gateway" release announcement:
-**[GitHub Discussion #100 — v0.5.6 "Gateway" Released](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/100)**
+Read the v0.5.12 "Polar Integration" release announcement:
+**[GitHub Discussion #100 — v0.5.12 "Polar Integration" Released](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/100)**
 
 ---
 
-*Early Adopter Program — v0.5.6 "Gateway" (launched March 2026)*
+*Early Adopter Program — v0.5.12 "Polar Integration" (launched March 2026)*
 *Z-Protocol v1.1 compliant | GDPR | PDPA (SG)*

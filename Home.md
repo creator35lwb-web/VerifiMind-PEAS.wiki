@@ -8,11 +8,11 @@
 
 Multi-model AI validation that breaks through single-model bias and hallucination with structured, diverse perspectives under human direction.
 
-[![Version](https://img.shields.io/badge/Version-v0.5.6_Gateway-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+[![Version](https://img.shields.io/badge/Version-v0.5.12_Polar_Integration-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-Live-success)](https://verifimind.ysenseai.org)
 [![EA Registration](https://img.shields.io/badge/Early%20Adopter-Register%20Now-cyan)](https://verifimind.ysenseai.org/register)
 
-*Last Updated: March 23, 2026 — v0.5.6 "Gateway" + Early Adopter Registration (Z-Protocol v1.1) + MCP Registry v2.3.0*
+*Last Updated: April 10, 2026 — v0.5.6 "Polar Integration" + Pioneer Tier + Legal v2.0 + Changelog endpoint*
 
 </div>
 
@@ -37,7 +37,7 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 
 ## Overview
 
-VerifiMind™ PEAS (Prompt Engineering Attribution System) is a **validation-first methodology** for ethical and secure application development. It transforms your vision into validated, ethical, secure applications through systematic multi-model AI orchestration — from concept to deployment, with human-centered wisdom validation.
+VerifiMind™ PEAS (Prompt Engineering Agents System**) is a **validation-first methodology** for ethical and secure application development. It transforms your vision into validated, ethical, secure applications through systematic multi-model AI orchestration — from concept to deployment, with human-centered wisdom validation.
 
 Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orchestrates a council of specialized AI agents (the **AI Council**) under human direction to deliver objective, validated results.
 
@@ -54,7 +54,7 @@ Register now and get **3 months free access to v0.6.0-Beta** when it launches. Z
 | **Register (web form)** | [verifimind.ysenseai.org/register](https://verifimind.ysenseai.org/register) |
 | **Opt out / delete data** | [verifimind.ysenseai.org/optout](https://verifimind.ysenseai.org/optout) |
 | **Full EA guide** | [Early Adopter Program](Early-Adopter-Program) |
-| **Announcement** | [Discussion #100](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/100) |
+| **Announcement** | [Discussion #126](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/126) |
 
 ---
 
@@ -171,17 +171,17 @@ Full protocol: [`docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md`](https://githu
 
 | Metric | Value | Notes |
 |--------|-------|-------|
-| **Value Confirmation Rate** | **63.7%** | Primary KPI — forensically verified after deduplication |
-| **Verified Engagement Window** | 2,168+ hours | All-time, owner IP scrubbed, scrapers excluded |
-| **Total Users** | 1,385+ | Bot sessions deduplicated |
+| **Value Confirmation Rate** | **90.7%** (Phase 74) | Primary KPI — forensically verified after deduplication |
+| **Verified Engagement Hours** | **2,389+** (forensic v2.5) | All-time, owner IP scrubbed, scrapers excluded |
+| **Total Users / Endpoints** | **1,876+** | Bot sessions deduplicated |
 | **MCP Integration Rate** | 77.6% | Dominant channel |
 | **Multi-Provider Support** | 7+ providers | Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI |
 | **MCP Tools** | 10 (4 core + 6 template) | |
 | **Prompt Templates** | 19 pre-built | |
-| **Automated Tests** | 208 | CI/CD pipeline |
+| **Automated Tests** | **312** (52.76% coverage) | CI/CD pipeline |
 | **Days of Development** | 90+ | Since December 2025 |
 
-*Source: COO-AY Reports 056-059 (Phase 47+ Ground Truth), verified via GCP Cloud Run logs with forensic deduplication methodology. Server version: v0.5.6 Gateway (deployed Mar 23, 2026).*
+*Source: COO-AY Reports 056-059 (Phase 47+ Ground Truth), verified via GCP Cloud Run logs with forensic deduplication methodology. Server version: v0.5.12 Polar Integration (deployed Apr 8, 2026).*
 
 See the [Metrics Dashboard](Metrics-Dashboard) for weekly trends and detailed breakdowns.
 
@@ -241,7 +241,7 @@ VerifiMind™ PEAS is the **validation engine** within the broader [YSenseAI™]
 ## Community
 
 - **GitHub Discussions**: [Ask questions, share ideas](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)
-- **v0.5.6 Gateway**: [Discussion #100](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/100) — Early Adopter Registration Now Available
+- **v0.5.6 Gateway**: [Discussion #126](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/126) — Early Adopter Registration Now Available
 - **Frontier Research Validation**: [Discussion #98 v1.1](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/98) — Q1 2026 Industry Convergence Report (OpenAI, Anthropic, Cursor, Vercel) — Multi-Agent Validated: 16 direct + 4 partial pattern equivalents
 - **Phase 47 Ground Truth**: [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97) — Honest Metrics, Stronger Foundation
 - **v0.5.0 Foundation**: [Discussion #62](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/62) — The Release That Makes Everything After It Possible

@@ -2,11 +2,11 @@
 
 *Development timeline and future plans for VerifiMind™ PEAS*
 
-*Last Updated: March 18, 2026 | [Phase 47 Ground Truth](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97) | [Frontier Research v1.1](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/98) | [ROADMAP v4.0 "Convergence"](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md)*
+*Last Updated: April 10, 2026 | [Phase 47 Ground Truth](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97) | [Frontier Research v1.1](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/98) | [ROADMAP v4.0 "Convergence"](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md)*
 
 ---
 
-## Current: v0.5.5 Trinity Baseline ✅
+## Current: v0.5.12 Polar Integration ✅
 
 Released March 13, 2026 — 208 tests
 
