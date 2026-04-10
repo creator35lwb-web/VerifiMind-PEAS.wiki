@@ -233,7 +233,7 @@ VerifiMind™ PEAS is the **validation engine** within the broader [YSenseAI™]
 |---------|------|------|
 | **YSenseAI™** | Ecosystem Hub | [ysenseai.org](https://ysenseai.org) |
 | **VerifiMind™ PEAS** | Validation Engine | [verifimind.ysenseai.org](https://verifimind.ysenseai.org) |
-| **RoleNoteAI** | Story Platform | [rolenoteai.ysenseai.org](https://rolenoteai.ysenseai.org) |
+| **MACP Research** | Multi-Agent Research Platform | [macpresearch.ysenseai.org](https://macpresearch.ysenseai.org) |
 | **YSenseAI Journey** | Development Journey | [journey.ysenseai.org](https://journey.ysenseai.org) |
 
 ---
