@@ -37,7 +37,7 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 
 ## Overview
 
-VerifiMind™ PEAS (Prompt Engineering Agents System**) is a **validation-first methodology** for ethical and secure application development. It transforms your vision into validated, ethical, secure applications through systematic multi-model AI orchestration — from concept to deployment, with human-centered wisdom validation.
+VerifiMind™ PEAS (Prompt Engineering Agents Standardization**) is a **validation-first methodology** for ethical and secure application development. It transforms your vision into validated, ethical, secure applications through systematic multi-model AI orchestration — from concept to deployment, with human-centered wisdom validation.
 
 Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orchestrates a council of specialized AI agents (the **AI Council**) under human direction to deliver objective, validated results.
 
@@ -173,7 +173,7 @@ Full protocol: [`docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md`](https://githu
 |--------|-------|-------|
 | **Value Confirmation Rate** | **90.7%** (Phase 74) | Primary KPI — forensically verified after deduplication |
 | **Verified Engagement Hours** | **2,389+** (forensic v2.5) | All-time, owner IP scrubbed, scrapers excluded |
-| **Total Users / Endpoints** | **1,876+** | Bot sessions deduplicated |
+| **Total Unique Endpoints** | **1,876+** | Bot sessions deduplicated |
 | **MCP Integration Rate** | 77.6% | Dominant channel |
 | **Multi-Provider Support** | 7+ providers | Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI |
 | **MCP Tools** | 10 (4 core + 6 template) | |
