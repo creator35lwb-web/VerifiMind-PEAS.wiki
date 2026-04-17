@@ -8,11 +8,11 @@
 
 Multi-model AI validation that breaks through single-model bias and hallucination with structured, diverse perspectives under human direction.
 
-[![Version](https://img.shields.io/badge/Version-v0.5.12_Polar_Integration-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+[![Version](https://img.shields.io/badge/Version-v0.5.14_Fortify-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-Live-success)](https://verifimind.ysenseai.org)
 [![EA Registration](https://img.shields.io/badge/Early%20Adopter-Register%20Now-cyan)](https://verifimind.ysenseai.org/register)
 
-*Last Updated: April 10, 2026 — v0.5.6 "Polar Integration" + Pioneer Tier + Legal v2.0 + Changelog endpoint*
+*Last Updated: April 17, 2026 — v0.5.14 "Fortify" — /library Research Library + /mcp/test Connection Test + MPAC Article*
 
 </div>
 
@@ -45,16 +45,26 @@ Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orche
 
 ---
 
-## 🆕 Early Adopter Program — v0.5.6 "Gateway"
+## 🆕 What's New in v0.5.14 — April 17, 2026
 
-Register now and get **3 months free access to v0.6.0-Beta** when it launches. Z-Protocol v1.1 consent-first — only email required, opt out anytime.
+| Feature | Link |
+|---------|------|
+| **`/mcp/test`** — verify your UUID connection before configuring your MCP client | [`/mcp/test?key=<uuid>`](https://verifimind.ysenseai.org/mcp/test) |
+| **Research Library** — 20+ academic papers validating the VerifiMind methodology | [verifimind.ysenseai.org/library](https://verifimind.ysenseai.org/library) |
+| **MPAC vs MACP Article** — honest competitive analysis (AI Council CONDITIONAL) | [/research #mpac-alignment](https://verifimind.ysenseai.org/research#mpac-alignment) |
+| **Announcement** | [Discussion #153](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/153) |
+
+---
+
+## Early Adopter Program
+
+Register now and get **3 months free access to v0.6.0-Beta** when it launches. Z-Protocol v1.1 consent-first — consent only required, opt out anytime.
 
 | Action | Link |
 |--------|------|
 | **Register (web form)** | [verifimind.ysenseai.org/register](https://verifimind.ysenseai.org/register) |
 | **Opt out / delete data** | [verifimind.ysenseai.org/optout](https://verifimind.ysenseai.org/optout) |
 | **Full EA guide** | [Early Adopter Program](Early-Adopter-Program) |
-| **Announcement** | [Discussion #126](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/126) |
 
 ---
 

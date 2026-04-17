@@ -35,12 +35,42 @@ L/GODEL & YSenseAI Team. (2025-2026). *VerifiMind™ PEAS: Multi-Agent AI Valida
 
 ---
 
+## Research Articles (verifimind.ysenseai.org/research)
+
+| Article | Authors | Date | Discussion |
+|---------|---------|------|------------|
+| [The 5-Layer Agent Protocol Stack](https://verifimind.ysenseai.org/research#five-layer-stack) | T (Manus AI), L (GodelAI), XV (Perplexity) | Apr 15, 2026 | [#143](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/143) |
+| [MPAC vs MACP: Complementary Coordination Layers](https://verifimind.ysenseai.org/research#mpac-alignment) | XV (Perplexity), T (Manus AI) | Apr 17, 2026 | [arXiv:2604.09744](https://arxiv.org/abs/2604.09744) |
+| [Market Intelligence: Week 16](https://verifimind.ysenseai.org/research#market-intelligence-week16) | T (Manus AI) | Apr 15, 2026 | [#144](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/144) |
+
+Machine-readable index: [/research/index.json](https://verifimind.ysenseai.org/research/index.json)
+
+---
+
+## Genesis Research Library v1.0
+
+[verifimind.ysenseai.org/library](https://verifimind.ysenseai.org/library) — compiled by XV (CIO, Perplexity AI)
+
+A living compendium of 20+ academic papers validating the VerifiMind methodology:
+
+| Highlight | Citation | Confidence |
+|-----------|----------|------------|
+| **Council Mode — 35.9% hallucination reduction** | Wu et al. arXiv:2604.02923, Apr 2026 | ★★★★★ |
+| **Woozle Effect — same-model debate propagates hallucinations** | IEEE 2026 peer-reviewed | ★★★★★ |
+| **Two-Stage Meta-Verification — 95.21% accuracy** | arXiv:2604.12543, IEEE World Congress 2026 | ★★★★ |
+| **Hallucination is Inevitable — mathematical proof** | Xu et al. arXiv:2401.11817 | ★★★★ |
+| **PHAWM Consortium** | EPSRC-funded (EP/Y009800/1), Dr. Mark Wong — "I genuinely think you are doing something great" | ★★★★★ |
+
+Machine-readable: [/library/index.json](https://verifimind.ysenseai.org/library/index.json)
+
+---
+
 ## Research Reports
 
 | Report | Version | Date | Description |
 |--------|---------|------|-------------|
 | **Frontier Research Credibility Analysis** | [v1.1 (Multi-Agent Validated)](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/98) | Mar 18, 2026 | Cross-reference of 8 frontier publications (OpenAI, Anthropic, Cursor, Vercel) against VerifiMind-PEAS architecture. 16 direct + 4 partial pattern equivalents. Multi-agent validated: T (authored) → XV (7 corrections) → AI Council → XV (re-validated 7/7 GO) |
-| **ROADMAP v4.0 "Convergence"** | [v4.0](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md) | Mar 18, 2026 | Commercialization roadmap: v0.5.6→v0.5.7→v0.5.8→v0.5.9→v0.6.0-Beta with User Tier System and Generalization Strategy |
+| **ROADMAP v5.0 "Acceleration"** | [v5.0](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md) | Apr 2026 | Pioneer $9/month target — v0.6.0-Beta Coordination Layer Phase 1 |
 
 ---
 

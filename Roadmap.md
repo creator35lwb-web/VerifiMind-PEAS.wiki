@@ -2,23 +2,44 @@
 
 *Development timeline and future plans for VerifiMind™ PEAS*
 
-*Last Updated: April 10, 2026 | [Phase 47 Ground Truth](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97) | [Frontier Research v1.1](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/98) | [ROADMAP v4.0 "Convergence"](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md)*
+*Last Updated: April 17, 2026 | [ROADMAP v5.0 "Acceleration"](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md)*
 
 ---
 
-## Current: v0.5.12 Polar Integration ✅
+## Current: v0.5.14 — Fortify ✅ LIVE
 
-Released March 13, 2026 — 208 tests
+Released April 17, 2026 — 485 tests — [Discussion #153](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/153)
 
-- **TrinitySynthesis schema fix**: 3 regression tests added
-- **Phase 47+ Ground Truth**: Forensic metric correction (2,168+ hours, 63.7% VCR, 1,385+ users) — [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97)
-- **Frontier Research Validation v1.1**: 8 articles from OpenAI, Anthropic, Cursor, Vercel — 16 direct + 4 partial pattern equivalents (multi-agent validated) — [Discussion #98](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/98)
-- **Genesis v4.3 "Gateway"**: User Tier System, Generalization Strategy, Frontier Research Validation section
-- Builds on the complete v0.5.x stability series (v0.5.0–v0.5.4)
+- **`GET /mcp/test?key=<uuid>`** — UUID connection test: verify before configuring MCP client, returns tier + pioneer_access
+- **`GET /library`** — Genesis Research Library v1.0: 20+ academic papers (Sections A–E, evidence chain, JSON-LD SEO)
+- **`GET /library/index.json`** — machine-readable library index
+- **`/research` Article 3** — MPAC vs MACP competitive analysis, AI Council CONDITIONAL verdict disclosed
+- **`/research/index.json` v1.1** — 4 papers (was 3)
+- **PR** [#151](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/151) · [#152](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/152)
 
 ---
 
-## Next: v0.5.6→v0.6.0-Beta Roadmap (ROADMAP v4.0 "Convergence")
+### v0.5.13 — Fortify ✅
+
+Released April 12, 2026 — 485 tests
+
+- Polar circuit breaker (5-failure/60s → OPEN; half-open recovery)
+- Fail-closed production semantics — Polar outage = access denied
+- Retry with backoff (3 attempts, 1s → 2s)
+- Sanitization: 20+ API key providers
+- Phase 2 tier-gate — real-time Polar billing enforcement
+- Lightweight `/register` — consent-only UUID identity (zero PII)
+- PR [#131](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/131) · [#133](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/133)
+
+---
+
+## Next: v0.6.0-Beta (June 2026)
+
+Pioneer $9/month — Coordination Layer Phase 1
+
+---
+
+## v0.5.x History
 
 | Version | Focus | Key Features | GMP Version |
 |---------|-------|--------------|-------------|
