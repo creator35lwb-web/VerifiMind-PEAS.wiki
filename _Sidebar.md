@@ -4,7 +4,13 @@
 - [Home](Home)
 - [Installation](Installation)
 - [BYOK Guide](BYOK-Guide)
-- [🆕 Early Adopter Program](Early-Adopter-Program)
+- [Early Adopter Program](Early-Adopter-Program)
+
+**Research** 🆕
+- [Validation Paradox](https://verifimind.ysenseai.org/research/paradox)
+- [Evaluation Roadmap v1.0](https://verifimind.ysenseai.org/research/evaluation-roadmap)
+- [Cowork Analysis](https://verifimind.ysenseai.org/research/cowork)
+- [Research Library](https://verifimind.ysenseai.org/library)
 
 **Methodology**
 - [Genesis Methodology](Genesis-Methodology)
@@ -19,4 +25,5 @@
 **Links**
 - [GitHub Repo](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 - [Landing Page](https://verifimind.ysenseai.org)
+- [Live Server](https://verifimind.ysenseai.org/health)
 - [Discussions](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)

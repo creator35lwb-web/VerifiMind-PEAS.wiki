@@ -8,11 +8,12 @@
 
 Multi-model AI validation that breaks through single-model bias and hallucination with structured, diverse perspectives under human direction.
 
-[![Version](https://img.shields.io/badge/Version-v0.5.14_Fortify-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+[![Version](https://img.shields.io/badge/Version-v0.5.34-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-Live-success)](https://verifimind.ysenseai.org)
-[![EA Registration](https://img.shields.io/badge/Early%20Adopter-Register%20Now-cyan)](https://verifimind.ysenseai.org/register)
+[![Evaluation Roadmap](https://img.shields.io/badge/Evaluation%20Roadmap-v1.0-purple)](https://verifimind.ysenseai.org/research/evaluation-roadmap)
+[![13 Tools Free](https://img.shields.io/badge/13%20Tools-Free%20Forever-green)](https://verifimind.ysenseai.org/mcp/)
 
-*Last Updated: April 17, 2026 — v0.5.14 "Fortify" — /library Research Library + /mcp/test Connection Test + MPAC Article*
+*Last Updated: May 15, 2026 — v0.5.34 — Evaluation Roadmap v1.0 published · Phase 90 "Adoption First"*
 
 </div>
 
@@ -23,15 +24,18 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 | Page | Description |
 |------|-------------|
 | **[Home](Home)** | Overview, metrics, and quick start |
-| **[Early Adopter Program](Early-Adopter-Program)** | 🆕 Register for 3 months free v0.6.0-Beta access |
+| **[Evaluation Roadmap v1.0](https://verifimind.ysenseai.org/research/evaluation-roadmap)** | 🆕 Pre-registered milestones M0–M9 (May 2026 → April 2027), Cohen's κ thresholds, kill-conditions, named external witnesses |
+| **[Validation Paradox](https://verifimind.ysenseai.org/research/paradox)** | The problem the Evaluation Roadmap is the response to — can an AI-assisted venture validate itself? |
+| **[Cowork Analysis](https://verifimind.ysenseai.org/research/cowork)** | XV's strategic analysis of Anthropic Cowork (v1.1, self-correcting) |
+| **[Early Adopter Program](Early-Adopter-Program)** | Register your UUID — help build the M2 labeled evaluation dataset |
 | **[Genesis Methodology](Genesis-Methodology)** | The 5-step validation process |
 | **[AI Council](AI-Council)** | Agent roles, models, and orchestration |
-| **[MCP Tools Reference](MCP-Tools-Reference)** | All 10 tools with usage examples |
+| **[MCP Tools Reference](MCP-Tools-Reference)** | All 13 tools — free forever |
 | **[BYOK Guide](BYOK-Guide)** | Bring Your Own Key — per-tool-call provider override |
 | **[Installation](Installation)** | Setup for Claude, Cursor, and other MCP clients |
 | **[Metrics Dashboard](Metrics-Dashboard)** | Verified engagement data and growth trends |
-| **[Roadmap](Roadmap)** | Development timeline and future plans |
-| **[Publications](Publications)** | White papers, DOIs, and citations |
+| **[Roadmap](Roadmap)** | Development timeline aligned with Evaluation Roadmap |
+| **[Publications](Publications)** | White papers, DOIs, and research articles |
 
 ---
 
@@ -45,20 +49,24 @@ Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orche
 
 ---
 
-## 🆕 What's New in v0.5.14 — April 17, 2026
+## 🆕 What's New in v0.5.34 — May 15, 2026
+
+The **Evaluation Roadmap v1.0** is the structural answer to the Validation Paradox — a public clock with pre-registered thresholds, pre-registered kill-conditions, and named external witnesses.
 
 | Feature | Link |
 |---------|------|
-| **`/mcp/test`** — verify your UUID connection before configuring your MCP client | [`/mcp/test?key=<uuid>`](https://verifimind.ysenseai.org/mcp/test) |
-| **Research Library** — 20+ academic papers validating the VerifiMind methodology | [verifimind.ysenseai.org/library](https://verifimind.ysenseai.org/library) |
-| **MPAC vs MACP Article** — honest competitive analysis (AI Council CONDITIONAL) | [/research #mpac-alignment](https://verifimind.ysenseai.org/research#mpac-alignment) |
-| **Announcement** | [Discussion #153](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/153) |
+| **Evaluation Roadmap v1.0** — 10 milestones (M0–M9), pre-registered Cohen's κ / ECE / Brier thresholds, 8 kill-conditions, named witnesses for M3 / M5 / M7 / M8 | [`/research/evaluation-roadmap`](https://verifimind.ysenseai.org/research/evaluation-roadmap) |
+| **Git tag `roadmap-v1.0`** — any future milestone-date or definition change requires a new tag with public reason | [tag](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/roadmap-v1.0) |
+| **Canonical markdown source** — full Section B technical RFC appendix with LaTeX math, dataset spec, reproducibility checklist, co-maintainer terms | [`docs/research/evaluation-roadmap/roadmap-v1.0.md`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/research/evaluation-roadmap/roadmap-v1.0.md) |
+| **GitHub Release** | [v0.5.34](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.34) |
+
+> **Phase 90 framing:** Beta v0.6.0 is now defined as **M0 + M1 from the Evaluation Roadmap** — a credibility milestone, NOT a commercial milestone. Help us build the labeled dataset that makes our claims defensible.
 
 ---
 
 ## Early Adopter Program
 
-Register now and get **3 months free access to v0.6.0-Beta** when it launches. Z-Protocol v1.1 consent-first — consent only required, opt out anytime.
+Register your UUID to help build the **M2 labeled evaluation dataset** (the Evaluation Roadmap's first ML deliverable). Z-Protocol v1.1 consent-first — consent only required, opt out anytime.
 
 | Action | Link |
 |--------|------|
@@ -153,25 +161,34 @@ Full protocol: [`docs/security/CS_AGENT_VERIFICATION_PROTOCOL.md`](https://githu
 
 ---
 
-## MCP Tools (10 Total)
+## MCP Tools — 13 Free Forever
 
-### Core Validation Tools (4)
+All 13 tools are free for everyone under the [Core Tools Always Free pledge](https://github.com/creator35lwb-web/VerifiMind-PEAS#core-tools-always-free-pledge). Monetization is on **STANDBY** under Phase 90 "Adoption First."
+
+### Trinity Validation (4)
 | Tool | Description |
 |------|-------------|
-| `consult_agent_x` | Market intelligence and competitive analysis |
-| `consult_agent_z` | Ethical review with Z-Protocol compliance |
-| `consult_agent_cs` | Security assessment with 4-Stage Protocol |
-| `run_full_trinity` | Complete X-Z-CS validation pipeline |
+| `consult_agent_x` | Innovation & competitive positioning |
+| `consult_agent_z` | Ethics review (21-framework, 4-tier jurisdictional) |
+| `consult_agent_cs` | Security validation (OWASP Agentic AI Top 10, 6-stage pipeline) |
+| `run_full_trinity` | Complete X → Z → CS validation pipeline with chain-of-thought |
 
-### Template Library Tools (6)
+### Template Library (6)
 | Tool | Description |
 |------|-------------|
-| `list_templates` | Browse 19 pre-built prompt templates |
-| `get_template` | Retrieve a specific template |
-| `fill_template` | Fill template with custom variables |
-| `list_template_categories` | Browse template categories |
-| `search_templates` | Search templates by keyword |
-| `get_template_usage_examples` | Get usage examples |
+| `list_prompt_templates` | Browse pre-built prompt templates |
+| `get_prompt_template` | Retrieve a specific template |
+| `export_prompt_template` | Export template to Markdown or JSON |
+| `register_custom_template` | Register a new custom template |
+| `import_template_from_url` | Import a template from a URL |
+| `get_template_statistics` | Get registry statistics |
+
+### Coordination Tools (3) 🆕
+| Tool | Description |
+|------|-------------|
+| `coordination_handoff_create` | Create MACP v2.2 handoff between agents |
+| `coordination_handoff_read` | Read latest handoff for an agent |
+| `coordination_team_status` | FLYWHEEL TEAM status — active agents, pending handoffs |
 
 ---
 
@@ -228,8 +245,10 @@ Understand AI risks. Inform regulation. Identify harmful patterns. Support respo
 
 ## Publications & Citations
 
-| Publication | DOI |
-|-------------|-----|
+| Publication | DOI / Tag |
+|-------------|-----------|
+| **Evaluation Roadmap v1.0** | Tag [`roadmap-v1.0`](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/roadmap-v1.0) · [Live page](https://verifimind.ysenseai.org/research/evaluation-roadmap) |
+| **The Validation Paradox** | [Live page](https://verifimind.ysenseai.org/research/paradox) |
 | **Genesis v2.0 White Paper** | [10.5281/zenodo.17972751](https://doi.org/10.5281/zenodo.17972751) |
 | **MACP & LEP Protocol** | [10.5281/zenodo.18504478](https://doi.org/10.5281/zenodo.18504478) |
 

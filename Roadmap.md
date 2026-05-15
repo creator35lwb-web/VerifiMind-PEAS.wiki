@@ -1,55 +1,68 @@
 # Roadmap
 
-*Development timeline and future plans for VerifiMind™ PEAS*
+*Development timeline aligned with the [Evaluation Roadmap v1.0](https://verifimind.ysenseai.org/research/evaluation-roadmap)*
 
-*Last Updated: April 17, 2026 | [ROADMAP v5.0 "Acceleration"](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md)*
+*Last Updated: May 15, 2026 — Phase 90 "Adoption First" — monetization on STANDBY*
 
----
-
-## Current: v0.5.14 — Fortify ✅ LIVE
-
-Released April 17, 2026 — 485 tests — [Discussion #153](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/153)
-
-- **`GET /mcp/test?key=<uuid>`** — UUID connection test: verify before configuring MCP client, returns tier + pioneer_access
-- **`GET /library`** — Genesis Research Library v1.0: 20+ academic papers (Sections A–E, evidence chain, JSON-LD SEO)
-- **`GET /library/index.json`** — machine-readable library index
-- **`/research` Article 3** — MPAC vs MACP competitive analysis, AI Council CONDITIONAL verdict disclosed
-- **`/research/index.json` v1.1** — 4 papers (was 3)
-- **PR** [#151](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/151) · [#152](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/152)
+> **Strategic spine.** Per Alton's May 13 ruling (Decision #4), Beta v0.6.0 is now redefined as **M0 + M1 from the Evaluation Roadmap** — a credibility milestone, NOT a commercial milestone. Pricing is on standby until external evidence justifies it.
 
 ---
 
-### v0.5.13 — Fortify ✅
+## 🆕 The Evaluation Roadmap v1.0 — Pre-Registered Milestones
 
-Released April 12, 2026 — 485 tests
+Tagged [`roadmap-v1.0`](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/roadmap-v1.0) · Year-one window: **May 2026 → April 2027**
 
-- Polar circuit breaker (5-failure/60s → OPEN; half-open recovery)
-- Fail-closed production semantics — Polar outage = access denied
-- Retry with backoff (3 attempts, 1s → 2s)
-- Sanitization: 20+ API key providers
-- Phase 2 tier-gate — real-time Polar billing enforcement
-- Lightweight `/register` — consent-only UUID identity (zero PII)
-- PR [#131](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/131) · [#133](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/133)
+[Read the full roadmap →](https://verifimind.ysenseai.org/research/evaluation-roadmap) · [Canonical markdown →](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/research/evaluation-roadmap/roadmap-v1.0.md)
+
+| # | Date | Milestone |
+|---|------|-----------|
+| **M0** | May 2026 | Roadmap published + git tag + CI workflow blocking untagged edits |
+| **M1** | Jun 2026 | Governance fixes (LLM persona rename, SECURITY.md, MAINTAINERS.md, GOVERNANCE.md, co-maintainer post) |
+| **M2** | Jul 2026 | Seed labeled eval set v0 — 100 → 200 items on Hugging Face Datasets + Zenodo DOI |
+| **M3** | Sep 2026 | First Cohen's κ report — three-way (vs human, self-test-retest, cross-family judges) with bootstrap 95% CIs |
+| **M4** | Oct 2026 | Co-maintainer onboarded **or** publicly conceded (with retrospective) |
+| **M5** | Nov 2026 | CS execution sandbox v0 — gVisor / Firecracker, no egress, threat model published |
+| **M6** | Jan 2027 | Z calibration & abstention — ECE, Brier, reliability diagram against M2 labeled set |
+| **M7** | Feb 2027 | External benchmark (readiness-gated) — HaluEval / MLCommons AILuminate / SWE-Bench Lite or PaperBench |
+| **M8** | Mar 2027 | NIST AI RMF self-attestation with external critique published |
+| **M9** | Apr 2027 | Year-1 retrospective — labeled set at 800 items, decision: continue / pivot / sunset |
+
+Pre-registered thresholds: Cohen's **κ ≥ 0.60** (usable claims), **κ ≥ 0.80** (production-eligible) · **ECE ≤ 0.05** · **F1 lift ≥ 0.10** vs single-call baseline · **ESR ≥ 0.95** sandbox execution.
+
+Eight pre-registered **kill-conditions** are stated up front. Failure numbers will ship in the same font size as success numbers.
 
 ---
 
-## Next: v0.6.0-Beta (June 2026)
+## Current: v0.5.34 — Evaluation Roadmap v1.0 ✅ LIVE
 
-Pioneer $9/month — Coordination Layer Phase 1
+Released May 15, 2026 — [Release v0.5.34](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.34) · [PR #218](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/218)
+
+- **`/research/evaluation-roadmap`** — pre-registered Evaluation Roadmap v1.0 live
+- **Git tag `roadmap-v1.0`** applied on merge commit — binding mechanism
+- **Bidirectional cross-link** with `/research/paradox`
+- **Canonical markdown** at `docs/research/evaluation-roadmap/roadmap-v1.0.md` (full Section B technical RFC appendix)
+- **server.json** v3.11.0 → MCP Registry republished
+
+### Recent v0.5.x releases
+
+- **v0.5.33** (May 13) — Changelog Hygiene: disclosure-policy split between public `/changelog` (sanitized) and internal `CHANGELOG.md` (full forensics)
+- **v0.5.32** (May 13) — Secret Scanner Block (7th IP) + SonarCloud P1 (constants extracted, complexity refactored)
+- **v0.5.31** (May 13) — SonarCloud P0 cleanup (XV's May 12 audit findings resolved)
+- **v0.5.28** (May 9) — **Tools Free** — Option B pivot: paywall removed, all 13 tools free for everyone forever
+- **v0.5.22** / v0.5.26 / v0.5.30 / v0.5.32 — IP blocklist hardening (7 rogue IPs blocked)
 
 ---
 
-## v0.5.x History
+## Next: v0.6.0-Beta — Evaluation Roadmap M0 + M1 (June 2026)
 
-| Version | Focus | Key Features | GMP Version |
-|---------|-------|--------------|-------------|
-| **v0.5.6** | UUID + Early Adopter Registration | Optional UUID for public users; EA registration with 3-month free v0.6.0-Beta access | v4.3 "Gateway" |
-| **v0.5.7** | Backend & Security Enhancement | User data hardening, GCP infrastructure enhancement, security audit | v4.4 |
-| **v0.5.8** | Stabilization + EA Announcement | Bug resolution, EA public acknowledgement in GitHub Discussions | v4.5 |
-| **v0.5.9** | Pre-Beta Polish | Final stabilization, documentation completion, EA onboarding prep | v4.6 |
-| **v0.6.0-Beta** | Commercialization Pilot | $9/month API access for premium skills; v0.5.5 remains free forever | v5.0 |
+**Beta = credibility milestone, NOT commercial milestone.**
 
-> **Note**: This roadmap is aligned with [ROADMAP v4.0 "Convergence"](https://github.com/creator35lwb-web/verifimind-genesis-mcp/blob/main/commercialization/ROADMAP.md), validated by the AI Council (7.4/10 Conditional Greenlight) with explicit conversion targets defined. The Generalization Strategy requires all premium skills to work on ANY project before commercialization.
+- **M0** (May): Roadmap published ✅
+- **M1** (June): Governance fixes — LLM persona rename, SECURITY.md (90-day disclosure window), MAINTAINERS.md with open second slot, GOVERNANCE.md (amendment process), co-maintainer search post live
+
+Pricing path is **on STANDBY** under Phase 90 until external evidence justifies it. The "Early Evaluator" badge replaces outdated tier badges — registration means "help us build the M2 labeled dataset."
+
+---
 
 ### v0.5.4 — X Agent v4.3 ✅
 
