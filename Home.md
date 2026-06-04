@@ -8,12 +8,12 @@
 
 Multi-model AI validation that breaks through single-model bias and hallucination with structured, diverse perspectives under human direction.
 
-[![Version](https://img.shields.io/badge/Version-v0.5.34-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+[![Version](https://img.shields.io/badge/Version-v0.6.0--Beta-blue.svg)](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 [![MCP Server](https://img.shields.io/badge/MCP%20Server-Live-success)](https://verifimind.ysenseai.org)
 [![Evaluation Roadmap](https://img.shields.io/badge/Evaluation%20Roadmap-v1.0-purple)](https://verifimind.ysenseai.org/research/evaluation-roadmap)
 [![13 Tools Free](https://img.shields.io/badge/13%20Tools-Free%20Forever-green)](https://verifimind.ysenseai.org/mcp/)
 
-*Last Updated: May 15, 2026 — v0.5.34 — Evaluation Roadmap v1.0 published · Phase 90 "Adoption First"*
+*Last Updated: June 4, 2026 — v0.6.0-Beta — MACP Thesis published (DOI 10.5281/zenodo.20399789) · 5,308+ hours · 3,777 endpoints · 65.2% VCR*
 
 </div>
 
@@ -49,18 +49,17 @@ Powered by the **Genesis Prompt Engineering Methodology**, VerifiMind PEAS orche
 
 ---
 
-## 🆕 What's New in v0.5.34 — May 15, 2026
-
-The **Evaluation Roadmap v1.0** is the structural answer to the Validation Paradox — a public clock with pre-registered thresholds, pre-registered kill-conditions, and named external witnesses.
+## 🆕 What's New in v0.6.0-Beta — June 4, 2026
 
 | Feature | Link |
 |---------|------|
-| **Evaluation Roadmap v1.0** — 10 milestones (M0–M9), pre-registered Cohen's κ / ECE / Brier thresholds, 8 kill-conditions, named witnesses for M3 / M5 / M7 / M8 | [`/research/evaluation-roadmap`](https://verifimind.ysenseai.org/research/evaluation-roadmap) |
-| **Git tag `roadmap-v1.0`** — any future milestone-date or definition change requires a new tag with public reason | [tag](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/roadmap-v1.0) |
-| **Canonical markdown source** — full Section B technical RFC appendix with LaTeX math, dataset spec, reproducibility checklist, co-maintainer terms | [`docs/research/evaluation-roadmap/roadmap-v1.0.md`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/research/evaluation-roadmap/roadmap-v1.0.md) |
-| **GitHub Release** | [v0.5.34](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.34) |
+| **MACP Thesis** — Multi-Agent Communication Protocol v2.4.1 formal publication on Zenodo | [DOI 10.5281/zenodo.20399789](https://doi.org/10.5281/zenodo.20399789) |
+| **Landing Page** — verifimind.io live with Report 094 metrics | [verifimind.io](https://verifimind.io) |
+| **Governance** — GOVERNANCE.md + MAINTAINERS.md + `.macp-public/` evidence archive | [GOVERNANCE.md](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/GOVERNANCE.md) |
+| **Co-Maintainer Pathway** — open call for 1–2 human co-maintainers | [Discussion #236](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/236) |
+| **Evaluation Roadmap v1.0** — 10 milestones (M0–M9), pre-registered thresholds, kill-conditions | [`/research/evaluation-roadmap`](https://verifimind.ysenseai.org/research/evaluation-roadmap) |
 
-> **Phase 90 framing:** Beta v0.6.0 is now defined as **M0 + M1 from the Evaluation Roadmap** — a credibility milestone, NOT a commercial milestone. Help us build the labeled dataset that makes our claims defensible.
+> **Phase 90 framing:** v0.6.0-Beta = **M0 + M1 from the Evaluation Roadmap** — a credibility milestone, NOT a commercial milestone. Help us build the labeled dataset that makes our claims defensible.
 
 ---
 
