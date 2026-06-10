@@ -29,6 +29,7 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 | **[Cowork Analysis](https://verifimind.ysenseai.org/research/cowork)** | XV's strategic analysis of Anthropic Cowork (v1.1, self-correcting) |
 | **[Early Adopter Program](Early-Adopter-Program)** | Register your UUID — help build the M2 labeled evaluation dataset |
 | **[Genesis Methodology](Genesis-Methodology)** | The 5-step validation process |
+| **[Architecture](Architecture)** | 🆕 System architecture — foundational design + Phase 90 production deployment |
 | **[AI Council](AI-Council)** | Agent roles, models, and orchestration |
 | **[MCP Tools Reference](MCP-Tools-Reference)** | All 13 tools — free forever |
 | **[BYOK Guide](BYOK-Guide)** | Bring Your Own Key — per-tool-call provider override |

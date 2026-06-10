@@ -14,6 +14,7 @@
 
 **Methodology**
 - [Genesis Methodology](Genesis-Methodology)
+- [Architecture](Architecture)
 - [AI Council](AI-Council)
 - [MCP Tools Reference](MCP-Tools-Reference)
 
