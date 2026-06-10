@@ -2,92 +2,91 @@
 
 *Verified engagement data and growth trends for VerifiMind™ PEAS*
 
-*Last Updated: April 10, 2026 — Phase 74 (Report 074, April 2026) | [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97) | [Discussion #98 v1.1 — Frontier Research (Multi-Agent Validated)](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/98)*
-
----
-
-## Phase 47 Ground Truth Correction
-
-> **Transparency Note (Mar 15, 2026):** COO AY's Phase 47 forensic audit identified duplicate session counting in earlier reports (W09 through W12). All metrics on this page now reflect the **forensically verified Ground Truth baseline** — scrapers excluded, bot sessions deduplicated, conservative rounding applied. Previous reports overstated engagement hours (4,000+ → 2,100+) and VCR (84.5% → 63.7%). User count actually *increased* after deduplication (1,088 → 1,281) due to removal of bot sessions that inflated session counts without representing real users. We believe honest self-correction builds stronger credibility than inflated numbers. Full announcement: [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97).
+*Last Updated: June 10, 2026 — Phase 90 "Adoption First" (COO Report 096, period 2026-06-03 → 2026-06-10) | Forensic methodology v2.5 (Success-Gated)*
 
 ---
 
 ## Primary KPI: Value Confirmation Rate
 
-> **63.7%** — Forensically verified after Phase 47 deduplication audit. Measures real user sessions where a follow-up prompt was sent after receiving the initial VerifiMind response, confirming they found value in the output.
+> **61.5%** — Proportion of sessions where the endpoint sent a follow-up prompt after the first VerifiMind response — direct behavioral proof that the first answer delivered value. Success-Gated v2.5 methodology: scrapers, bots, and owner traffic excluded.
 
-This metric was introduced in W09 as the primary quality indicator. The original 94.6% figure included duplicate and bot sessions that inflated the denominator. The corrected 63.7% represents genuine human engagement.
+**24.3%** of all sessions are "Robust Value" tier (5+ prompts — deep, multi-turn problem solving).
 
 ---
 
-## Headline Metrics (Reports 056-059 — Phase 47+ Ground Truth)
+## Headline Metrics (Report 096 — Phase 90)
 
 | Metric | Value | Notes |
 |--------|-------|-------|
-| **Value Confirmation Rate** | 63.7% | Forensically verified (Phase 47) |
-| **Verified Engagement Window** | 2,168+ hours | All-time, scrapers excluded |
-| **Total Users** | 1,385+ | Bot sessions deduplicated |
-| **MCP Integration Rate** | 77.6% | Dominant channel |
-| **Automated Tests** | 312 (52.76% coverage) | v0.5.5 Trinity Baseline |
-| **Days of Development** | 90+ | Since December 2025 |
+| **Value Confirmation Rate** | 61.5% | 4,598 of 7,471 sessions with ≥2 tool-call requests |
+| **Verified Engagement Window** | 6,000+ hours | All-time, success-gated, scrapers/owner excluded |
+| **Total Unique Endpoints** | 4,400+ | Conservative estimate, confidence-tiered |
+| **Weekly Active Endpoints** | 669 | Week of Jun 3–10 |
+| **Retention Rate** | 25.4% | Multi-day endpoints / all endpoints |
+| **Early Adopter Cohort** | 49 active this week · 134 honest-baseline reach (audited) · 1 fully UUID-registered | Three orthogonal measures — see methodology |
 
 ---
 
-## Weekly Growth Trajectory (Corrected)
+## Engagement Intensity Distribution (Report 096)
 
-| Week | Engagement Hours | Users | Key Event |
-|------|-----------------|-------|-----------|
-| W01 | ~50 | ~30 | Initial launch |
-| W02 | ~120 | ~80 | MCP Registry listing |
-| W03 | ~250 | ~150 | HuggingFace demo |
-| W04 | ~400 | ~250 | v0.3.0 Trinity |
-| W05 | ~500 | ~350 | Smithery integration |
-| W06 | ~700 | ~420 | v0.3.5 Security |
-| W07 | ~900 | ~500 | v0.4.0 Streamable-HTTP |
-| W08 | ~1,100 | ~662 | v0.4.4 Multi-Model |
-| W09 | ~1,300 | ~754 | v0.4.5 BYOK Live |
-| W10 | ~1,500 | ~900 | v0.5.0 Foundation |
-| W11 | ~1,800 | ~1,050 | v0.5.1–v0.5.3 |
-| **W12** | **2,100+** | **1,200+** | **v0.5.5 Trinity Baseline** |
-| **W12+** | **2,168+** | **1,385+** | **Reports 057-059 (Phase 47+ continued)** |
-
-*Note: W01–W09 figures are approximate and have been adjusted downward from earlier reports to account for the Phase 47 deduplication methodology applied retroactively.*
+| Tier | % of Sessions | Description |
+|------|--------------:|-------------|
+| **Casual** (1 prompt) | 38.5% | Curiosity / bounced |
+| **Spark** (2–4 prompts) | 37.3% | Initial verification success |
+| **Flow** (5–10 prompts) | 9.4% | Standard problem solving |
+| **Deep Dive** (11+ prompts) | 14.9% | Complex / robust engagement |
 
 ---
 
-## Traffic Classification
+## Recent Weekly Trajectory (Report 096 audit trail)
 
-| Channel | Share | Description |
-|---------|-------|-------------|
-| **MCP Client** | 77.6% | Claude, Cursor, VS Code, etc. |
-| **Direct API** | ~15% | REST/HTTP calls |
-| **HuggingFace** | ~5% | Wisdom Canvas demo |
-| **Other** | ~2.4% | Registry, referrals |
+| Week | Period | Hours | Endpoints | Cumulative Hours |
+|------|--------|------:|----------:|-----------------:|
+| W18 | Apr 27 – May 03 | 176.1 | 340 | 3,090.2 |
+| W19 | May 04 – May 10 | 299.2 | 259 | 3,389.3 |
+| W20 | May 11 – May 17 | 594.9 | 324 | 3,984.2 |
+| W21 | May 18 – May 24 | 787.3 | 318 | 4,771.6 |
+| W22 | May 25 – May 31 | 966.7 | 680 | 5,738.3 |
+| W23 | Jun 01 – Jun 07 | 1,005.5 | 717 | 6,743.9 |
+| W24 | Jun 08 – Jun 14 *(in progress)* | 118.8 | 202 | 6,862.7 |
+
+*Full weekly history since 2026-W03 lives in the Command Central Hub audit trail and is summarized in each weekly COO report.*
+
+---
+
+## Traffic Classification (All-Time, Report 096)
+
+| Channel | Hours | Share | Description |
+|---------|------:|------:|-------------|
+| **MCP Client** | 4,299.8 | 62.7% | Claude Desktop, Claude Code, Cursor IDE, AI agents |
+| **Human Browser** | 2,456.7 | 35.8% | Direct web visitors |
+| **API Integration** | 106.2 | 1.5% | Programmatic API consumers |
+| Scraper *(excluded)* | 13.7 | — | Automated crawlers, not counted |
 
 ---
 
 ## Methodology Notes
 
-### Verified Engagement Window
-- Measures the total time users actively interact with VerifiMind tools
-- **Owner IP scrubbed**: Internal testing hours retroactively removed from all-time totals
-- **Phase 47 deduplication**: Duplicate sessions, bot traffic, and scraper activity forensically removed
-- Source: GCP Cloud Run access logs, processed by COO-AY automated pipeline
+### Verified Engagement Window (Success-Gated v2.5)
+- Time between an endpoint's **first** and **last** tool call per session — an indirect proxy for engagement depth, not a direct measure of value received
+- Sessions with **0 successful handshakes are excluded** (success-gating)
+- Owner IP, scrapers, and bot traffic excluded
+- Source: GCP Cloud Run production logs, COO-AY canonical pipeline (`generate_weekly_report.py`)
 
 ### Value Confirmation Rate
-- Introduced W09 as primary quality KPI
-- Formula: `(sessions with follow-up prompt) / (total sessions) × 100`
-- Phase 47 correction: Original 94.6% included bot/duplicate sessions → corrected to 63.7%
-- Excludes bot traffic, health check pings, and scraper sessions
+- Formula: `(sessions with ≥2 tool-call requests) / (total valid sessions) × 100`
+- A second prompt is behavioral proof the first response delivered value
+- Primary quality KPI since W09
 
-### Phase 47 Forensic Audit Methodology
-- **Deduplication**: Removed duplicate session IDs from counting
-- **Bot exclusion**: Identified and excluded automated scraper patterns
-- **Conservative rounding**: All figures rounded conservatively (e.g., 2,123.7 → "2,100+")
-- **Retroactive application**: Methodology applied to all historical data for consistency
+### Early Adopter Cohort — three orthogonal measures (Taxonomy v1.2)
+- **Active-week cohort (49):** high-usage endpoints active in the current reporting week — moves weekly
+- **Honest-baseline reach (134):** deepest forensic dedup (proxy-prefix collapse + CDN-cluster collapse + ≥50-success gate) — the credibility floor for external reporting
+- **Registered (1):** consent-first UUID registration via [/register](https://verifimind.ysenseai.org/register) (Z-Protocol v1.1, Firestore-verified)
 
-### Data Source
-All metrics are derived from **GCP Cloud Run production logs** and processed through the COO-AY operational methodology (SOP v2.0). Reports are generated weekly and archived in the Command Central Hub. Report 056 established the Phase 47 Ground Truth baseline. Reports 057-059 continue the Phase 47+ tracking with updated engagement and user metrics.
+### Audit lineage
+- **Phase 47 (Mar 15, 2026):** forensic deduplication audit — duplicate sessions and bot traffic removed retroactively; engagement hours corrected downward (4,000+ → 2,100+), VCR corrected (84.5% → 63.7%). Announcement: [Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97)
+- **Phase 90 / Hub Cleanup (May 2026):** canonical-pipeline guard, ingestion registry with duplicate protection, Maxis-Hardened identity (proxy-prefix-aware), CDN-cluster-aware tagging, success-gated v2.5 classification
+- We publish honest, audited numbers — self-correction is documented in place, not hidden
 
 ---
 
@@ -97,8 +96,6 @@ All metrics are derived from **GCP Cloud Run production logs** and processed thr
 - **[Discussion #97](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/97)** — Phase 47 Ground Truth (March 17, 2026)
 - **[Discussion #62](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/62)** — v0.5.0 Foundation (March 1, 2026)
 - **[Discussion #58](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/58)** — v0.4.5 BYOK Live + W09 Metrics (March 1, 2026)
-
-Future weekly metrics will be published as GitHub Discussion announcements.
 
 ---
 

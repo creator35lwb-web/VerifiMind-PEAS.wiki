@@ -13,7 +13,7 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 [![Evaluation Roadmap](https://img.shields.io/badge/Evaluation%20Roadmap-v1.0-purple)](https://verifimind.ysenseai.org/research/evaluation-roadmap)
 [![13 Tools Free](https://img.shields.io/badge/13%20Tools-Free%20Forever-green)](https://verifimind.ysenseai.org/mcp/)
 
-*Last Updated: June 4, 2026 — v0.6.0-Beta — MACP Thesis published (DOI 10.5281/zenodo.20399789) · 5,308+ hours · 3,777 endpoints · 65.2% VCR*
+*Last Updated: June 10, 2026 — v0.6.0-Beta — Architecture diagram published · 6,000+ verified hours · 4,400+ endpoints · 61.5% VCR (Report 096)*
 
 </div>
 
@@ -144,7 +144,7 @@ VerifiMind PEAS uses four specialized AI agents, each with a distinct role:
 | **Z** (Guardian) | Ethics & Safety | Gemini 2.5 Flash | Ensures ethical compliance, Z-Protocol, veto power |
 | **CS** (Validator) | External Validation | Gemini 2.5 Flash | Validates claims against external evidence |
 
-With **BYOK (v0.4.5+, hardened in v0.5.0)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. v0.5.0 adds retry logic, graceful degradation for invalid keys, and provider health checks. Supported providers: Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI.
+With **BYOK (v0.4.5+, hardened in v0.5.0)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. v0.5.0 adds retry logic, graceful degradation for invalid keys, and provider health checks. Supported providers (per the live [server card](https://verifimind.ysenseai.org/.well-known/mcp/server-card.json)): Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral.
 
 See the [BYOK Guide](BYOK-Guide) for details.
 
@@ -192,23 +192,22 @@ All 13 tools are free for everyone under the [Core Tools Always Free pledge](htt
 
 ---
 
-## Verified Metrics — Phase 47 Ground Truth (Report 056)
+## Verified Metrics — Phase 90 "Adoption First" (Report 096)
 
-> **Transparency Note:** Phase 47 forensic audit (Mar 15, 2026) by COO AY identified duplicate session counting in earlier reports. All metrics below reflect the forensically verified Ground Truth baseline — scrapers excluded, conservative rounding applied. We believe honest self-correction builds stronger credibility than inflated numbers.
+> **Transparency Note:** All metrics are forensically audited by COO AY (Success-Gated methodology v2.5) — scrapers, bots, and owner traffic excluded, conservative rounding applied. We publish honest, audited numbers and document self-corrections in place (see [Metrics Dashboard](Metrics-Dashboard) for the full audit lineage since Phase 47).
 
 | Metric | Value | Notes |
 |--------|-------|-------|
-| **Value Confirmation Rate** | **90.7%** (Phase 74) | Primary KPI — forensically verified after deduplication |
-| **Verified Engagement Hours** | **2,389+** (forensic v2.5) | All-time, owner IP scrubbed, scrapers excluded |
-| **Total Unique Endpoints** | **1,876+** | Bot sessions deduplicated |
-| **MCP Integration Rate** | 77.6% | Dominant channel |
-| **Multi-Provider Support** | 7+ providers | Gemini, OpenAI, Anthropic, Groq, Mistral, Ollama, xAI |
-| **MCP Tools** | 10 (4 core + 6 template) | |
-| **Prompt Templates** | 19 pre-built | |
-| **Automated Tests** | **312** (52.76% coverage) | CI/CD pipeline |
-| **Days of Development** | 90+ | Since December 2025 |
+| **Value Confirmation Rate** | **61.5%** | Primary KPI — sessions with a follow-up prompt (direct proof of value) |
+| **Verified Engagement Hours** | **6,000+** (success-gated v2.5) | All-time, owner IP scrubbed, scrapers excluded |
+| **Total Unique Endpoints** | **4,400+** | Conservative, confidence-tiered estimate |
+| **Robust Value Sessions** | 24.3% | 5+ prompts — deep multi-turn problem solving |
+| **MCP Client Share** | 62.7% | Dominant channel (Claude Desktop / Claude Code / Cursor / agents) |
+| **Multi-Provider Support** | 6 providers | Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral — via BYOK |
+| **MCP Tools** | 13 (all free) | Trinity 4 + Template 6 + Coordination 3 |
+| **Early Adopters** | 49 active-week · 134 honest-baseline · 1 UUID-registered | Taxonomy v1.2 — three orthogonal measures |
 
-*Source: COO-AY Reports 056-059 (Phase 47+ Ground Truth), verified via GCP Cloud Run logs with forensic deduplication methodology. Server version: v0.5.12 Polar Integration (deployed Apr 8, 2026).*
+*Source: COO-AY Report 096 (period 2026-06-03 → 2026-06-10), verified via GCP Cloud Run logs, canonical pipeline. Server version: v0.5.42 (deployed Jun 9, 2026). Independently spot-checked against live Firestore + Cloud Run logs by RNA (CSO) on Jun 10, 2026.*
 
 See the [Metrics Dashboard](Metrics-Dashboard) for weekly trends and detailed breakdowns.
 
