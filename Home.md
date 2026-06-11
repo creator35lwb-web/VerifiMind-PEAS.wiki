@@ -13,7 +13,7 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 [![Evaluation Roadmap](https://img.shields.io/badge/Evaluation%20Roadmap-v1.0-purple)](https://verifimind.ysenseai.org/research/evaluation-roadmap)
 [![13 Tools Free](https://img.shields.io/badge/13%20Tools-Free%20Forever-green)](https://verifimind.ysenseai.org/mcp/)
 
-*Last Updated: June 10, 2026 — v0.6.0-Beta — Architecture diagram published · 6,000+ verified hours · 4,400+ endpoints · 61.5% VCR (Report 096)*
+*Last Updated: June 12, 2026 — v0.6.0-Beta — Auditable reasoning returned by default (v0.5.44) · 6,000+ verified hours · 4,400+ endpoints · 61.5% VCR (Report 096)*
 
 </div>
 
@@ -147,6 +147,12 @@ VerifiMind PEAS uses four specialized AI agents, each with a distinct role:
 With **BYOK (v0.4.5+, hardened in v0.5.0)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. v0.5.0 adds retry logic, graceful degradation for invalid keys, and provider health checks. Supported providers (per the live [server card](https://verifimind.ysenseai.org/.well-known/mcp/server-card.json)): Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral — plus Ollama for local self-hosted models (key-free).
 
 See the [BYOK Guide](BYOK-Guide) for details.
+
+### Auditable Reasoning (returned by default)
+
+Every Trinity validation returns more than a score — it returns the **reasoning behind it**: each agent's step-by-step analysis, the ethics scoring breakdown with the regulatory frameworks cited, the security agent's Socratic challenge questions, and a verdict you can audit. As of **v0.5.44**, this auditable reasoning is returned by default — no extra setup, no extra cost. (Need just the headline scores? Pass `detail="summary"`. Want everything, including per-step evidence? `detail="full"`.)
+
+Verification you can inspect is the whole point. A score you can't check is just another black box.
 
 ### CS Agent v3.1: 4-Stage Security Verification Protocol
 
