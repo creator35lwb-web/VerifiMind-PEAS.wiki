@@ -144,7 +144,7 @@ VerifiMind PEAS uses four specialized AI agents, each with a distinct role:
 | **Z** (Guardian) | Ethics & Safety | Gemini 2.5 Flash | Ensures ethical compliance, Z-Protocol, veto power |
 | **CS** (Validator) | External Validation | Gemini 2.5 Flash | Validates claims against external evidence |
 
-With **BYOK (v0.4.5+, hardened in v0.5.0)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. v0.5.0 adds retry logic, graceful degradation for invalid keys, and provider health checks. Supported providers (per the live [server card](https://verifimind.ysenseai.org/.well-known/mcp/server-card.json)): Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral.
+With **BYOK (v0.4.5+, hardened in v0.5.0)**, users can override any agent's provider on a per-tool-call basis using the `api_key` and `llm_provider` parameters. v0.5.0 adds retry logic, graceful degradation for invalid keys, and provider health checks. Supported providers (per the live [server card](https://verifimind.ysenseai.org/.well-known/mcp/server-card.json)): Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral — plus Ollama for local self-hosted models (key-free).
 
 See the [BYOK Guide](BYOK-Guide) for details.
 
@@ -203,7 +203,7 @@ All 13 tools are free for everyone under the [Core Tools Always Free pledge](htt
 | **Total Unique Endpoints** | **4,400+** | Conservative, confidence-tiered estimate |
 | **Robust Value Sessions** | 24.3% | 5+ prompts — deep multi-turn problem solving |
 | **MCP Client Share** | 62.7% | Dominant channel (Claude Desktop / Claude Code / Cursor / agents) |
-| **Multi-Provider Support** | 6 providers | Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral — via BYOK |
+| **Multi-Provider Support** | 6 key-based + Ollama | Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral via BYOK — plus Ollama (local, key-free) |
 | **MCP Tools** | 13 (all free) | Trinity 4 + Template 6 + Coordination 3 |
 | **Early Adopters** | 49 active-week · 134 honest-baseline · 1 UUID-registered | Taxonomy v1.2 — three orthogonal measures |
 
