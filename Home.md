@@ -13,7 +13,7 @@ Multi-model AI validation that breaks through single-model bias and hallucinatio
 [![Evaluation Roadmap](https://img.shields.io/badge/Evaluation%20Roadmap-v1.0-purple)](https://verifimind.ysenseai.org/research/evaluation-roadmap)
 [![13 Tools Free](https://img.shields.io/badge/13%20Tools-Free%20Forever-green)](https://verifimind.ysenseai.org/mcp/)
 
-*Last Updated: June 12, 2026 — v0.6.0-Beta — Auditable reasoning returned by default (v0.5.44) · 6,000+ verified hours · 4,400+ endpoints · 61.5% VCR (Report 096)*
+*Last Updated: July 16, 2026 — v0.6.0-Beta (server v0.5.49) — Groq free-tier migrated to GPT-OSS 120B + Qwen3.6 · 11,000+ verified hours · 5,400+ endpoints · 61.7% VCR (Report 102)*
 
 </div>
 
@@ -198,22 +198,22 @@ All 13 tools are free for everyone under the [Core Tools Always Free pledge](htt
 
 ---
 
-## Verified Metrics — Phase 90 "Adoption First" (Report 096)
+## Verified Metrics — Phase 90 "Adoption First" (Report 102)
 
 > **Transparency Note:** All metrics are forensically audited by COO AY (Success-Gated methodology v2.5) — scrapers, bots, and owner traffic excluded, conservative rounding applied. We publish honest, audited numbers and document self-corrections in place (see [Metrics Dashboard](Metrics-Dashboard) for the full audit lineage since Phase 47).
 
 | Metric | Value | Notes |
 |--------|-------|-------|
-| **Value Confirmation Rate** | **61.5%** | Primary KPI — sessions with a follow-up prompt (direct proof of value) |
-| **Verified Engagement Hours** | **6,000+** (success-gated v2.5) | All-time, owner IP scrubbed, scrapers excluded |
-| **Total Unique Endpoints** | **4,400+** | Conservative, confidence-tiered estimate |
-| **Robust Value Sessions** | 24.3% | 5+ prompts — deep multi-turn problem solving |
-| **MCP Client Share** | 62.7% | Dominant channel (Claude Desktop / Claude Code / Cursor / agents) |
+| **Value Confirmation Rate** | **61.7%** | Primary KPI — sessions with a follow-up prompt (direct proof of value) |
+| **Verified Engagement Hours** | **11,000+** (success-gated v2.5) | All-time cumulative, owner IP scrubbed, scrapers excluded |
+| **Total Unique Endpoints** | **5,400+** | Conservative, confidence-tiered estimate |
+| **Robust Value Sessions** | 23.4% | 5+ prompts — deep multi-turn problem solving |
+| **MCP Client Share** | 50.1% | Leading channel (Claude Desktop / Claude Code / Cursor / agents) |
 | **Multi-Provider Support** | 6 key-based + Ollama | Gemini, Anthropic, OpenAI, Groq, Cerebras, Mistral via BYOK — plus Ollama (local, key-free) |
 | **MCP Tools** | 13 (all free) | Trinity 4 + Template 6 + Coordination 3 |
-| **Early Adopters** | 49 active-week · 134 honest-baseline · 1 UUID-registered | Taxonomy v1.2 — three orthogonal measures |
+| **Early Adopters** | 70 active-week · 166 honest-baseline · 1 UUID-registered | Taxonomy v1.2 — three orthogonal measures |
 
-*Source: COO-AY Report 096 (period 2026-06-03 → 2026-06-10), verified via GCP Cloud Run logs, canonical pipeline. Server version: v0.5.42 (deployed Jun 9, 2026). Independently spot-checked against live Firestore + Cloud Run logs by RNA (CSO) on Jun 10, 2026.*
+*Source: COO-AY Report 102 (period 2026-07-08 → 2026-07-15), verified via GCP Cloud Run logs, canonical pipeline. Server version: v0.5.49 (deployed Jul 16, 2026). Independently spot-checked against live Firestore + Cloud Run logs by RNA (CSO) on Jul 16, 2026.*
 
 See the [Metrics Dashboard](Metrics-Dashboard) for weekly trends and detailed breakdowns.
 
