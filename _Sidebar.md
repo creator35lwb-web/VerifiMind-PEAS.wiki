@@ -23,6 +23,10 @@
 - [Roadmap](Roadmap)
 - [Publications](Publications)
 
+**Transparency** 🆕
+- [Public Statements](Public-Statements)
+- [Statement 001 — Trinity Integrity](Statement-001-Trinity-Integrity)
+
 **Links**
 - [GitHub Repo](https://github.com/creator35lwb-web/VerifiMind-PEAS)
 - [Landing Page](https://verifimind.ysenseai.org)
