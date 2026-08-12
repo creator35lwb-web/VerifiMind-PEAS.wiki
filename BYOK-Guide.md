@@ -1,104 +1,127 @@
-# BYOK Guide — Bring Your Own Key (v0.4.5+)
+# BYOK Guide
 
-*Per-tool-call provider override for VerifiMind™ PEAS*
+Bring Your Own Key (BYOK) lets a caller select an AI provider for an active
+Trinity tool without changing the hosted server's default routing.
+
+## Read live routing first
+
+Provider catalogues and model IDs expire. Before configuring BYOK, check:
+
+- [`/health`](https://verifimind.ysenseai.org/health) for hosted per-stage
+  routing, catalogue freshness, construction fallback, and runtime-failover
+  state;
+- [`/setup`](https://verifimind.ysenseai.org/setup) for current provider
+  configuration;
+- the [server card](https://verifimind.ysenseai.org/.well-known/mcp/server-card.json)
+  for live discovery;
+- [Current Production Status](Current-Production-Status) for the deployed
+  release boundary.
+
+Do not choose a model from an old Wiki table.
+
+## Supported provider classes
+
+The current remote BYOK catalogue has six providers:
+
+| Provider | Provider ID |
+|---|---|
+| Google Gemini | `gemini` |
+| Anthropic | `anthropic` |
+| OpenAI | `openai` |
+| Groq | `groq` |
+| Cerebras | `cerebras` |
+| Mistral | `mistral` |
+
+`ollama` is a separate local/self-hosted provider. It works only when the server
+process can reach the caller-managed Ollama service; the public hosted service
+cannot use an Ollama process running on your laptop.
+
+**xAI is not part of the current provider catalogue.**
+
+Use the model catalogue reported by the live service. The server applies a
+freshness contract to the six remote catalogues, but provider-side availability
+can still change between verifications.
+
+## Three routing modes
+
+### 1. Hosted routing
+
+With no BYOK parameters, the hosted service selects its configured provider for
+each X, Z, and CS stage. The three stages are not guaranteed to use three
+different providers or model families.
+
+### 2. Global BYOK
+
+Pass `llm_provider` and `api_key` to an active Trinity tool. For
+`run_full_trinity`, the global pair applies to all stages unless a per-stage
+override is present.
+
+Example request in natural language:
+
+> Use `run_full_trinity` with my Groq provider credentials. Keep
+> `save_to_history=false` and report the provider/model and quality marker for
+> every stage.
+
+### 3. Per-stage BYOK
+
+`run_full_trinity` also accepts:
+
+- `x_provider` + `x_api_key`
+- `z_provider` + `z_api_key`
+- `cs_provider` + `cs_api_key`
+
+Per-stage values take precedence over the global pair. This lets a caller
+deliberately select different providers, but diversity should be verified from
+the returned stage metadata rather than assumed from configuration intent.
+
+## Key handling
+
+- Keys are request-scoped and are not intentionally stored as account data.
+- Provider failures are logged without raw keys or raw SDK response bodies.
+- The selected provider receives the prompt, optional context, and any prior
+  stage output needed for that inference.
+- Provider processing remains governed by that provider's terms, region,
+  retention settings, and the caller's account agreement.
+- Never put a key in a prompt, tracked file, issue, discussion, screenshot, or
+  shared transcript.
+- Prefer an explicit provider ID. Key-prefix detection is convenience behavior,
+  not a durable integration contract.
+
+Read the live [Privacy Policy](https://verifimind.ysenseai.org/privacy) before
+sending personal, confidential, regulated, or third-party data.
+
+## Failure and fallback semantics
+
+Keep these mechanisms separate:
+
+1. **Construction fallback** chooses a provider only when the configured hosted
+   provider cannot be constructed.
+2. **Runtime failover** would move an in-flight stage between providers only
+   when the separately gated live switch is enabled.
+3. **Trinity degradation** preserves completed trustworthy stages and marks a
+   failed stage unavailable.
+
+The current runtime-failover state is reported by
+[`/health`](https://verifimind.ysenseai.org/health). Never describe a configured
+fallback chain as active runtime failover when that switch is false.
+
+A BYOK error must not be interpreted as successful real inference. Check the
+returned stage quality, provider/model attribution, normalized failure class,
+retryable flag, and recovery guidance. An incomplete run remains incomplete
+even when other stages succeed.
+
+## Safe validation checklist
+
+Before depending on a BYOK route:
+
+1. Confirm the provider and model are present in the live catalogue.
+2. Run a benign, non-sensitive standalone test.
+3. Verify returned provider/model and `real` quality.
+4. Test one red-line or failure case appropriate to your use.
+5. Confirm `save_to_history=false` unless aggregate history is explicitly
+   intended.
+6. Re-check after a provider retires or renames a model.
 
 ---
 
-## Overview
-
-Starting with **v0.4.5**, VerifiMind PEAS supports **BYOK (Bring Your Own Key)** — allowing users to override the default AI provider on every individual tool call. Your key is used ephemerally (for that single request only) and is never stored.
-
-**PR:** [#55](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/55)
-
----
-
-## How It Works
-
-Every core validation tool (`consult_agent_x`, `consult_agent_z`, `consult_agent_cs`, `run_full_trinity`) accepts two optional parameters:
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `api_key` | string | Your provider API key (ephemeral, never stored) |
-| `llm_provider` | string | Provider name: `openai`, `anthropic`, `groq`, `mistral`, `ollama`, `xai` |
-
-### Auto-Detect Key Format
-
-If you provide only `api_key` without `llm_provider`, the server auto-detects the provider from the key prefix:
-
-| Key Prefix | Detected Provider |
-|------------|-------------------|
-| `gsk_` | Groq |
-| `sk-ant-` | Anthropic |
-| `sk-` | OpenAI |
-
-For other providers (Mistral, Ollama, xAI), you must specify `llm_provider` explicitly.
-
----
-
-## Usage Examples
-
-### Default (No BYOK)
-
-```
-Use consult_agent_x to analyze the competitive landscape for AI validation tools.
-```
-→ Uses default Gemini 2.5 Flash provider.
-
-### BYOK with Auto-Detect
-
-```
-Use consult_agent_x with api_key "gsk_your_groq_key_here" to analyze the competitive landscape.
-```
-→ Auto-detects `gsk_` prefix → routes to Groq.
-
-### BYOK with Explicit Provider
-
-```
-Use consult_agent_z with api_key "your_key_here" and llm_provider "anthropic" to review ethical implications.
-```
-→ Explicitly routes to Anthropic Claude.
-
-### Full Trinity with BYOK
-
-```
-Use run_full_trinity with api_key "gsk_your_key" to validate my AI startup concept.
-```
-→ All agents (Y, X, Z, CS) use Groq for this validation run.
-
----
-
-## Supported Providers
-
-| Provider | `llm_provider` Value | Auto-Detect | Notes |
-|----------|---------------------|-------------|-------|
-| **Gemini** | *(default)* | N/A | Default provider, no key needed |
-| **OpenAI** | `openai` | `sk-` prefix | GPT-4o, GPT-4, etc. |
-| **Anthropic** | `anthropic` | `sk-ant-` prefix | Claude 3.5 Sonnet, etc. |
-| **Groq** | `groq` | `gsk_` prefix | Llama, Mixtral on Groq hardware |
-| **Mistral** | `mistral` | Manual only | Mistral Large, etc. |
-| **Ollama** | `ollama` | Manual only | Local models |
-| **xAI** | `xai` | Manual only | Grok models |
-
----
-
-## Security
-
-- **Ephemeral:** Your API key is used for a single request and immediately discarded. It is never logged, stored, or cached.
-- **No Persistence:** The server creates a temporary provider instance for each BYOK call, which is garbage-collected after the response.
-- **Fallback:** If your BYOK key fails (invalid, expired, rate-limited), the server returns an error — it does NOT fall back to the default provider.
-
----
-
-## Validation Status
-
-v0.4.5 BYOK was **triple-validated** before release:
-
-| Validator | Result |
-|-----------|--------|
-| Manus AI (CTO T) | 6/6 tests PASS |
-| Claude Code (CTO RNA) | 6/6 tests PASS |
-| CI Pipeline | 175 automated tests PASS |
-
----
-
-*[← Back to Home](Home)*
+[← Home](Home) · [Tool reference](MCP-Tools-Reference) · [Installation](Installation)

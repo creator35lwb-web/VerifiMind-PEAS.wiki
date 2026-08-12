@@ -1,249 +1,168 @@
 # MCP Tools Reference
 
-*All **13 tools** — free forever under the [Core Tools Always Free pledge](https://github.com/creator35lwb-web/VerifiMind-PEAS#core-tools-always-free-pledge) (Option B, May 9, 2026).*
+This page explains the stable purpose and availability class of each public
+tool. Exact JSON schemas are discoverable through MCP `tools/list` and are owned
+by the running server.
 
-*Last Updated: May 15, 2026 — v0.5.34*
+## Source boundary
 
-> **Canonical source:** [`server.json`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/server.json) (MCP Registry manifest) and [`mcp-server/src/verifimind_mcp/server.py`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/mcp-server/src/verifimind_mcp/server.py). If this page disagrees with either, the source files win.
+Before integrating against a tool, check:
 
-> **Tool count:** 4 Trinity validation + 6 Template library + 3 Coordination = **13 total**.
+- [`/health`](https://verifimind.ysenseai.org/health) for live availability,
+  routing, and failover state;
+- [`/setup`](https://verifimind.ysenseai.org/setup) for current configuration;
+- the [server card](https://verifimind.ysenseai.org/.well-known/mcp/server-card.json)
+  for machine-readable discovery;
+- [Current Production Status](Current-Production-Status) for release and
+  deployment provenance;
+- the current
+  [server implementation](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/mcp-server/src/verifimind_mcp/server.py)
+  when exact behavior matters.
 
----
+## Availability at a glance
 
-## Trinity Validation (4)
+Production currently defines **13** tool schemas:
 
-The X → Z → CS Trinity is the core multi-model validation pipeline. Each agent sees the prior agents' reasoning (Chain of Thought).
+| Class | Count | Behavior |
+|---|---:|---|
+| Active Trinity analysis | 4 | Runs X, Z, CS, or the X → Z → CS sequence |
+| Active built-in template reads | 4 | Lists, reads, exports, or summarizes built-in templates |
+| Temporarily unavailable custom-template mutation | 2 | Returns a maintenance denial; performs no mutation |
+| Temporarily unavailable coordination | 3 | Returns a containment denial; performs no public read or write |
+
+That is **13 defined / 8 active / 5 temporarily unavailable**. “Free” is a
+pricing statement; “active” is an availability statement. Do not conflate them.
+
+## Active Trinity tools
 
 ### `consult_agent_x`
 
-**Purpose:** Innovation & strategy analysis. X Agent v4.2 with competitive positioning vs LangChain, CrewAI, AutoGen, OpenAI Swarm.
+Innovation and strategy review. X explores novelty, alternatives, positioning,
+assumptions, and execution trade-offs.
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `concept_name` | string | Yes | Short name for the concept being analyzed |
-| `concept_description` | string | Yes | Full description of the concept |
-| `context` | string | No | Additional context (market, target users, etc.) |
-| `llm_provider` | string | No | BYOK provider (`gemini` / `openai` / `anthropic` / `groq` / `mistral` / `cerebras` / `ollama` / `xai`) |
-| `api_key` | string | No | BYOK API key (ephemeral, not stored) |
-| `user_uuid` | string | No | Your UUID for personal usage dashboard (optional) |
-
----
+Common inputs include a concept name, concept description, optional context,
+reasoning detail, optional BYOK provider/key, and optional UUID.
 
 ### `consult_agent_z`
 
-**Purpose:** Ethics & compliance review. Z Guardian v4.2 "Sentinel-Verified" — 21-framework, 4-tier jurisdictional coverage (International / EU / US / ASEAN). Holds veto power.
+Ethics and compliance-oriented review. Z examines affected people, rights,
+fairness, governance, applicable frameworks, and ethical red lines.
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `concept_name` | string | Yes | Short name for the concept |
-| `concept_description` | string | Yes | Full description |
-| `context` | string | No | Additional context |
-| `prior_reasoning` | string | No | X Agent's prior reasoning (auto-passed in Trinity chain) |
-| `llm_provider` | string | No | BYOK provider |
-| `api_key` | string | No | BYOK API key |
-| `user_uuid` | string | No | UUID for dashboard |
-
----
+It can receive trustworthy prior reasoning from X. A Z veto is a strong
+human-review signal, not a legal determination.
 
 ### `consult_agent_cs`
 
-**Purpose:** Security validation. CS Security v1.1 "Sentinel-Verified" — 6-stage pipeline, 12-dimension analysis, OWASP Agentic AI Top 10 alignment, reasoning-layer audit.
+Security review. CS examines threats, vulnerabilities, misuse, data handling,
+system integrity, and assumptions that require testing.
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `concept_name` | string | Yes | Short name for the concept |
-| `concept_description` | string | Yes | Full description |
-| `context` | string | No | Additional context |
-| `prior_reasoning` | string | No | X + Z prior reasoning (auto-passed in Trinity chain) |
-| `llm_provider` | string | No | BYOK provider |
-| `api_key` | string | No | BYOK API key |
-| `user_uuid` | string | No | UUID for dashboard |
-
----
+It can receive trustworthy prior reasoning from X and Z. Its output is not a
+penetration test or security certification.
 
 ### `run_full_trinity`
 
-**Purpose:** Complete X → Z → CS validation pipeline with Chain of Thought. Each agent sees prior reasoning. Returns unified assessment with scores and a PROCEED / REVISE / REJECT recommendation.
+Runs X → Z → CS and synthesizes the completed stages into one structured result.
+Later stages receive only reasoning that passed the stage-quality gate.
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `concept_name` | string | Yes | Short name for the concept |
-| `concept_description` | string | Yes | Full description |
-| `context` | string | No | Additional context |
-| `save_to_history` | bool | No | Persist to Trinity history (default `true`) |
-| `llm_provider` | string | No | BYOK provider applied to ALL three agents |
-| `api_key` | string | No | BYOK API key applied to ALL three agents |
-| `x_provider` / `x_api_key` | string | No | Per-agent override for X |
-| `z_provider` / `z_api_key` | string | No | Per-agent override for Z |
-| `cs_provider` / `cs_api_key` | string | No | Per-agent override for CS |
-| `user_uuid` | string | No | UUID for dashboard |
+Important options:
 
-> **Per-agent BYOK:** You can run X on Gemini (free), Z on Claude, and CS on GPT in a single Trinity call. Each agent's `*_provider` + `*_api_key` overrides the global `llm_provider` + `api_key`.
+| Option | Stable meaning |
+|---|---|
+| `detail` | Controls response detail; discover allowed values from the live schema |
+| `llm_provider` + `api_key` | Optional global BYOK override |
+| `x_provider` / `z_provider` / `cs_provider` and matching keys | Optional per-stage BYOK overrides; these take precedence over the global override |
+| `save_to_history` | Optional aggregate-history opt-in; defaults to `false` |
+| `user_uuid` | Optional pseudonymous usage identity; separate from aggregate-history opt-in |
 
----
+## Active built-in template reads
 
-## Template Library (6)
+Only built-in template data is exposed while custom-template storage is under
+security maintenance.
 
-Prompt-template registry for X / Z / CS agents. Templates are versioned, taggable, and exportable.
+| Tool | Purpose |
+|---|---|
+| `list_prompt_templates` | List built-in templates, optionally filtered by agent/category/tags |
+| `get_prompt_template` | Retrieve one built-in template by ID |
+| `export_prompt_template` | Export a built-in template in a supported representation |
+| `get_template_statistics` | Return statistics for the built-in registry |
 
-### `list_prompt_templates`
+Treat template text as guidance. Review it before applying it to sensitive or
+high-consequence work.
 
-**Purpose:** List available prompt templates with optional filtering by agent, category, or tags.
+## Temporarily unavailable tools
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `agent_id` | string | No | Filter by agent (`x` / `z` / `cs`) |
-| `category` | string | No | Filter by category |
-| `tags` | string | No | Filter by tags (comma-separated) |
-| `user_uuid` | string | No | UUID for dashboard |
+### Custom-template mutation
 
----
+| Tool | Current behavior |
+|---|---|
+| `register_custom_template` | Returns `CUSTOM_TEMPLATE_TEMPORARILY_DISABLED` |
+| `import_template_from_url` | Returns `CUSTOM_TEMPLATE_TEMPORARILY_DISABLED` |
 
-### `get_prompt_template`
+These tools remain unavailable pending owner-scoped storage and URL-fetch
+hardening. Arguments are retained for schema compatibility; a call does not
+create or import a template.
 
-**Purpose:** Get a specific prompt template by ID — full content + variables.
+### Coordination
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `template_id` | string | Yes | Template ID |
-| `include_content` | bool | No | Return full prompt content (default `true`) |
-| `user_uuid` | string | No | UUID for dashboard |
+| Tool | Current behavior |
+|---|---|
+| `coordination_handoff_create` | Returns `COORDINATION_TEMPORARILY_DISABLED` |
+| `coordination_handoff_read` | Returns `COORDINATION_TEMPORARILY_DISABLED` |
+| `coordination_team_status` | Returns `COORDINATION_TEMPORARILY_DISABLED` |
 
----
+There is no supported public shared or anonymous coordination namespace. While
+containment remains in force, keep coordination artifacts in a repository or
+storage system whose ownership and access controls you manage.
 
-### `export_prompt_template`
+Incident context and open limitations are recorded in
+[Public Statements](Public-Statements).
 
-**Purpose:** Export a prompt template to Markdown or JSON format.
+## Output-integrity contract
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `template_id` | string | Yes | Template ID |
-| `format` | string | No | `markdown` or `json` (default `markdown`) |
-| `user_uuid` | string | No | UUID for dashboard |
+Interpret a response using quality and completeness, not only scores:
 
----
+- Generated findings, recommendations, reasoning, and veto state are published
+  only for stages that satisfy the real-inference quality gate.
+- A failed stage is identified as unavailable/degraded; trustworthy sibling
+  stages may remain available.
+- An incomplete Trinity cannot present an aggregate score or confidence as
+  though all three stages completed.
+- Normalized provider failures distinguish classes such as rate limit,
+  truncation, timeout, and authentication where evidence supports that class.
+- Recovery guidance should match the actual failure and retryability.
+- A missing stage is not evidence that the stage found no problem.
 
-### `register_custom_template`
+The human reviewer should always record what was checked, what failed, and what
+remains open.
 
-**Purpose:** Register a new custom prompt template for X, Z, or CS agent.
+## History and privacy
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `name` | string | Yes | Template display name |
-| `agent_id` | string | Yes | `x` / `z` / `cs` |
-| `content` | string | Yes | Full prompt content |
-| `category` | string | No | Category (default `custom`) |
-| `description` | string | No | Short description |
-| `tags` | string | No | Comma-separated tags |
-| `user_uuid` | string | No | UUID for dashboard |
+`save_to_history` defaults to `false`.
 
----
+If explicitly enabled, aggregate history is:
 
-### `import_template_from_url`
+- shared within the running service instance rather than owner-scoped;
+- bounded to the newest 20 opt-in results;
+- pruned on read/write and cleared when the instance is replaced;
+- not governed by a guaranteed fixed time-based retention period;
+- not written for exception-incomplete Trinity runs.
 
-**Purpose:** Import a prompt template from a URL — GitHub Gist, raw GitHub file, or any HTTPS URL pointing to JSON/YAML template.
+Supplying `user_uuid` is a separate optional choice and may create pseudonymous
+metadata/history described by the live
+[Privacy Policy](https://verifimind.ysenseai.org/privacy). Leave both options
+off for private or sensitive concepts.
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `url` | string | Yes | URL to import from |
-| `validate` | bool | No | Validate template content (default `true`) |
-| `user_uuid` | string | No | UUID for dashboard |
+## BYOK and routing
 
----
+BYOK is supported by the active Trinity tools. The hosted free tier may route
+different stages to different providers; a global BYOK override can instead
+select one provider for all stages, and per-stage overrides can mix providers.
 
-### `get_template_statistics`
-
-**Purpose:** Get statistics about the template registry — counts by agent, phase, type.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `user_uuid` | string | No | UUID for dashboard |
-
----
-
-## Coordination Tools (3) — 🆕 NEW in v0.5.16
-
-MACP v2.2 coordination layer for multi-agent FLYWHEEL workflows. Same Option B pledge — free forever.
-
-### `coordination_handoff_create`
-
-**Purpose:** Create a structured MACP v2.2 handoff record. Returns the formatted markdown content and suggested filename for saving to `.macp/handoffs/` in your repository.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `agent_id` | string | Yes | Agent creating the handoff (e.g. `RNA`, `T`, `cursor`) |
-| `session_type` | string | Yes | Type of session (`development`, `research`, `review`, etc.) |
-| `completed` | list | Yes | Items completed this session |
-| `decisions` | list | Yes | Decisions made this session |
-| `artifacts` | list | Yes | Artifact paths or descriptions |
-| `pending` | list | Yes | Items pending for next agent |
-| `blockers` | list | Yes | Current blockers (empty list if none) |
-| `next_agent` | string | No | Recommended next agent ID |
-| `pioneer_key` | string | No | Namespace handoffs under a key (defaults to shared `anonymous` namespace) |
+Provider lists, model IDs, construction fallback, and runtime failover are
+volatile. Read them from [`/health`](https://verifimind.ysenseai.org/health)
+and [`/setup`](https://verifimind.ysenseai.org/setup). See the
+[BYOK Guide](BYOK-Guide) for the stable operating rules.
 
 ---
 
-### `coordination_handoff_read`
-
-**Purpose:** Read the most recent coordination handoff record(s).
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `pioneer_key` | string | No | Namespace to read from (defaults to shared) |
-| `agent_id` | string | No | Filter by agent |
-| `count` | int | No | Number of recent handoffs to return (default `1`) |
-
----
-
-### `coordination_team_status`
-
-**Purpose:** Return current team coordination state — active agents, pending handoffs, last session summary.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `pioneer_key` | string | No | Namespace to query (defaults to shared) |
-
----
-
-## BYOK — Bring Your Own Key
-
-All Trinity validation tools (4) and template tools support **per-tool-call BYOK** (v0.4.5+, hardened in v0.5.0):
-
-- Pass `api_key` + `llm_provider` to override the default Gemini free-tier
-- Auto-detect: keys starting with `sk-ant-` → Anthropic, `sk-` → OpenAI, `gsk_` → Groq
-- Supported: Gemini, OpenAI, Anthropic, Groq, Mistral, Cerebras, Ollama, xAI
-- Keys are **ephemeral** — never logged, never stored, used only for the single call
-- Retry logic with graceful degradation for invalid keys
-
-See the [BYOK Guide](BYOK-Guide) for full provider matrix + key-format reference.
-
----
-
-## Quick start — call a tool
-
-**Claude Code / Claude Desktop / Cursor:**
-
-After [connecting via MCP](Installation), just ask in natural language:
-
-```
-Use run_full_trinity to validate my concept: "AI-powered code review tool that prioritizes security findings by exploitability."
-```
-
-The client auto-discovers the tool, prompts for required parameters, and returns the structured response.
-
-**HTTP direct (advanced):**
-
-The MCP endpoint is `https://verifimind.ysenseai.org/mcp/` (streamable-http transport, trailing slash required). Tool schemas are discoverable via the MCP `tools/list` method.
-
----
-
-## Related
-
-- **[Installation](Installation)** — Setup for Claude / Cursor / VS Code
-- **[BYOK Guide](BYOK-Guide)** — Provider matrix, key auto-detection, per-agent overrides
-- **[AI Council](AI-Council)** — Agent roles, model defaults, orchestration
-- **[Evaluation Roadmap v1.0](https://verifimind.ysenseai.org/research/evaluation-roadmap)** — How we plan to falsify the Trinity's claims (M2 labeled dataset, M3 Cohen's κ report, M7 external benchmarks)
-
----
-
-*[← Back to Home](Home)*
+[← Home](Home) · [Installation](Installation) · [BYOK](BYOK-Guide)

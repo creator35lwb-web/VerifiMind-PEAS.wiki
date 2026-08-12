@@ -1,128 +1,120 @@
-# AI Council: Multi-Model Orchestration
+# AI Council and Public Runtime
 
-*Agent roles, models, and orchestration architecture*
+“AI Council” is used in two different contexts. Keeping them separate prevents
+methodology language from becoming a false runtime claim.
 
----
+## Scope 1: the public MCP runtime
 
-## Overview
+The hosted Trinity is a three-stage pipeline:
 
-The AI Council is the core orchestration layer of VerifiMind™ PEAS. It synergizes diverse AI perspectives under human direction for objective, validated results. The human orchestrator sits at the center, directing all AI agents and making final decisions.
+| Stage | Runtime role | What it contributes |
+|---|---|---|
+| **X — Innovation & Strategy** | explores novelty, alternatives, positioning, assumptions, and execution | an innovation/strategy analysis |
+| **Z — Ethics & Compliance** | examines affected people, rights, governance, frameworks, and ethical red lines | an ethics-oriented analysis and possible veto signal |
+| **CS — Security** | examines threats, vulnerabilities, misuse, data, and system integrity | a security analysis and questions for testing |
 
----
+`run_full_trinity` executes X → Z → CS. Z can receive completed trustworthy X
+reasoning; CS can receive completed trustworthy X and Z reasoning. A failed
+stage is not fabricated, and untrusted output is not propagated as genuine
+reasoning.
 
-## The Four Agents
+The public runtime does **not** execute a fourth Y stage. Historical and internal
+methodology diagrams that include Y describe a broader ideation role, not the
+public MCP tool chain.
 
-### Y — The Innovator
+## Scope 2: the internal human-directed council
 
-| Property | Value |
-|----------|-------|
-| **Role** | Creative Strategy |
-| **Default Model** | Gemini 2.5 Flash |
-| **MCP Tool** | `consult_agent_x` (shared tool, agent selection via parameters) |
-| **Strength** | Generates creative concepts, strategic insights, and novel approaches |
-| **Added** | v0.4.3 |
+The FLYWHEEL TEAM uses a broader, evolving set of human and AI roles for
+research, engineering, operations, review, and synthesis. Those roles may
+include identifiers such as Y, L, T, RNA, XV, AY, or AZ.
 
-The Innovator brings fresh perspectives and creative solutions. It excels at brainstorming, strategic planning, and identifying opportunities that analytical agents might overlook.
+That internal council is:
 
-### X — The Analyst
+- an operating and governance practice, not a fixed public API;
+- allowed to change models, platforms, and role assignments;
+- coordinated through controlled project repositories and review gates;
+- distinct from the X/Z/CS schemas exposed by the public MCP server.
 
-| Property | Value |
-|----------|-------|
-| **Role** | Critical Analysis |
-| **Default Model** | Gemini 2.5 Flash |
-| **MCP Tool** | `consult_agent_x` |
-| **Strength** | Provides critical analysis, identifies weaknesses, and stress-tests assumptions |
-| **Since** | v0.1.0 |
+The public coordination tools are temporarily unavailable. They do not expose
+the internal council, a shared anonymous namespace, pending work, or team
+status. See [Public Statements](Public-Statements).
 
-The Analyst is the skeptic of the council. It challenges every claim, identifies logical gaps, and ensures that conclusions are supported by evidence.
+## Lens, provider, and model are different things
 
-### Z — The Guardian
+An agent lens defines the question being asked. A provider hosts inference. A
+model produces a response. They must not be treated as interchangeable.
 
-| Property | Value |
-|----------|-------|
-| **Role** | Ethics & Safety |
-| **Default Model** | Gemini 2.5 Flash |
-| **MCP Tool** | `consult_agent_z` |
-| **Strength** | Ensures ethical compliance, Z-Protocol enforcement, veto power |
-| **Since** | v0.1.0 |
+For example:
 
-The Guardian holds veto power over any recommendation that violates ethical principles. It enforces the Z-Protocol — a structured framework for ethical AI decision-making.
+- X remains the innovation lens even if its provider changes.
+- Two seats can have different prompts but still use the same model family.
+- “Multi-agent” does not prove “multi-model.”
+- Configured diversity does not prove the returned stages actually completed
+  with the intended routes.
 
-### CS — The Validator
+The current hosted provider/model assignment is volatile. Read it from
+[`/health`](https://verifimind.ysenseai.org/health) and verify returned
+stage metadata for the specific run. The service currently supports a six-
+provider remote BYOK catalogue plus caller-managed local Ollama; see the
+[BYOK Guide](BYOK-Guide).
 
-| Property | Value |
-|----------|-------|
-| **Role** | External Validation |
-| **Default Model** | Gemini 2.5 Flash |
-| **MCP Tool** | `consult_agent_cs` |
-| **Strength** | Validates claims against external evidence, 4-Stage Security Verification |
-| **Since** | v0.2.0 |
+## Human authority
 
-The Validator ensures that all claims are grounded in verifiable facts. It runs the 4-Stage Security Verification Protocol for security-related findings.
+The council is designed to improve scrutiny, not remove accountability. The
+human reviewer must:
 
----
+1. define the decision and its constraints;
+2. decide which evidence and expertise are required;
+3. inspect quality, incompleteness, and disagreements;
+4. escalate legal, security, ethical, or domain questions to qualified people;
+5. make and own the final decision.
 
-## BYOK Provider Override (v0.4.5+)
+No agent score, recommendation, or veto is a legal certification, formal proof,
+or authorization to deploy.
 
-With BYOK, users can override any agent's provider on a per-tool-call basis:
+## Epistemic limits
 
-```
-Use consult_agent_x with api_key "gsk_your_key" to analyze the market.
-```
+Multiple structured perspectives can surface different failure modes, but the
+benefit is an empirical question rather than a guaranteed property. Shared
+training data, shared models, correlated prompts, and common blind spots can
+produce agreement without independence.
 
-This creates an **ephemeral provider instance** — your key is used once and immediately discarded. See the [BYOK Guide](BYOK-Guide) for full details.
+Use the council to generate inspectable claims and tests. Preserve dissent and
+unavailable stages. Compare against external evidence and, where consequences
+justify it, independent human or technical review.
 
-### Supported Providers
+## Public runtime flow
 
-| Provider | `llm_provider` | Auto-Detect |
-|----------|---------------|-------------|
-| Gemini | *(default)* | N/A |
-| OpenAI | `openai` | `sk-` |
-| Anthropic | `anthropic` | `sk-ant-` |
-| Groq | `groq` | `gsk_` |
-| Mistral | `mistral` | Manual |
-| Ollama | `ollama` | Manual |
-| xAI | `xai` | Manual |
-
----
-
-## Full Trinity Pipeline
-
-The `run_full_trinity` tool executes all four agents in sequence:
-
-1. **Y (Innovator)** generates initial concepts
-2. **X (Analyst)** critically examines the concepts
-3. **Z (Guardian)** reviews ethical implications
-4. **CS (Validator)** validates against external evidence
-5. **Human** receives the synthesized multi-perspective report
-
----
-
-## Architecture Diagram
-
-```
-                    ┌─────────────────┐
-                    │  Human Director  │
-                    │  (Orchestrator)  │
-                    └────────┬────────┘
-                             │
-              ┌──────────────┼──────────────┐
-              │              │              │
-        ┌─────┴─────┐ ┌─────┴─────┐ ┌─────┴─────┐
-        │ Y:Innovate │ │ X:Analyze │ │ Z:Guard   │
-        │ (Gemini)   │ │ (Gemini)  │ │ (Gemini)  │
-        └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
-              │              │              │
-              └──────────────┼──────────────┘
-                             │
-                    ┌────────┴────────┐
-                    │  CS: Validate   │
-                    │  (Gemini)       │
-                    └─────────────────┘
+```text
+Human frames the concept and decision
+                |
+                v
+      X: innovation and strategy
+                |
+                v
+        Z: ethics and governance
+                |
+                v
+          CS: security review
+                |
+                v
+Structured result + explicit quality state
+                |
+                v
+Human interpretation and authority
 ```
 
-With BYOK, any agent's model can be swapped at call time without changing the architecture.
+Provider and model choices sit underneath each stage and may be changed through
+hosted routing or BYOK. They do not change the stable responsibilities above.
+
+## Related pages
+
+- [Genesis Methodology](Genesis-Methodology) — broader human-directed process
+- [Architecture](Architecture) — system boundaries
+- [MCP Tools Reference](MCP-Tools-Reference) — callable public tools
+- [BYOK Guide](BYOK-Guide) — provider selection and routing
+- [Current Production Status](Current-Production-Status) — live release facts
 
 ---
 
-*[← Back to Home](Home)*
+[← Home](Home)

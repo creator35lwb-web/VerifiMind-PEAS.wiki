@@ -1,47 +1,76 @@
-# Installation Guide
+# Installation and Connection Playbook
 
-*Setup VerifiMind™ PEAS for Claude, Cursor, VS Code, and other MCP clients*
+This page covers the durable connection workflow. Client configuration formats
+and the server's runtime contract can change, so verify both ends before
+debugging an old example.
 
-*Last Updated: May 17, 2026 — v0.5.34, Phase 90 "Adoption First"*
+## Canonical runtime sources
 
-> All **13 tools free forever** under the [Core Tools Always Free pledge](https://github.com/creator35lwb-web/VerifiMind-PEAS#core-tools-always-free-pledge). No registration required. No payment ever.
+Check these first:
 
----
+| Source | What it owns |
+|---|---|
+| [`/health`](https://verifimind.ysenseai.org/health) | live runtime version, MCP protocol version, routing, model-catalog freshness, failover state, and tool availability |
+| [`/setup`](https://verifimind.ysenseai.org/setup) | current connection guidance and supported hosted/BYOK configuration |
+| [Server card](https://verifimind.ysenseai.org/.well-known/mcp/server-card.json) | machine-readable discovery and tool descriptions |
+| [Current Production Status](Current-Production-Status) | release SHA, deployment evidence, and reviewed operating notes |
+| [`server.json`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/server.json) | MCP Registry package metadata |
+
+If this page disagrees with a live source, the live source wins.
 
 ## Prerequisites
 
-- An MCP-compatible client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, ChatGPT Codex CLI, OpenAI Agents SDK, etc.)
-- Node.js 18+ (for `npx mcp-remote` bridge — only if your client requires stdio transport)
+- An MCP-compatible client.
+- HTTPS access to `verifimind.ysenseai.org`.
+- A current Node.js LTS runtime only when using the `mcp-remote` stdio bridge.
 
----
+Registration and BYOK are optional. The active hosted tools can be used without
+submitting a provider key or UUID.
 
-## Critical Configuration Requirements
+## Endpoint and transport
 
-Before you copy any example below, three things to know:
+- Hosted endpoint: `https://verifimind.ysenseai.org/mcp/`
+- Transport: `streamable-http`
+- Use the trailing slash in client configuration to avoid redirect handling
+  differences between MCP clients.
 
-1. **URL must end with trailing slash:** `/mcp/` (not `/mcp`)
-   - Without the trailing slash, you get a `308 Permanent Redirect` to `/mcp/`
-   - Programmatic SDK clients (`python-httpx`, `node`, `requests`, `axios`) often fail to follow POST redirects per RFC 7538 → silent connection failure
-2. **Transport must be `streamable-http`** (NOT `http-sse`, NOT `sse`)
-   - This is the current MCP 2025-03-26 spec
-   - Legacy SSE is not supported
-3. **POST requests must include both Accept types:** `Accept: application/json, text/event-stream`
-   - Missing the event-stream side returns `406 Not Acceptable`
-   - Managed clients (Claude/Cursor/VS Code/Agents SDK) handle this automatically; custom clients must set both
+Do not configure the legacy Smithery endpoint or `http-sse` transport.
 
----
+## Connect a client
 
-## Connection Methods
+### Claude Code
 
-### Method 1 — Streamable-HTTP (recommended for native clients)
+```bash
+claude mcp add -s user verifimind -- npx -y mcp-remote https://verifimind.ysenseai.org/mcp/
+```
 
-For clients that support streamable-http transport natively (Cursor, VS Code, Windsurf, Codex CLI).
+Restart or reload the client, then inspect its MCP server list.
 
-**URL:** `https://verifimind.ysenseai.org/mcp/`
+### Claude Desktop
 
-#### Cursor / VS Code / Windsurf
+Add this entry to the client's MCP configuration:
 
-Add to `.cursor/mcp.json` or `.vscode/mcp.json`:
+```json
+{
+  "mcpServers": {
+    "verifimind": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://verifimind.ysenseai.org/mcp/"
+      ]
+    }
+  }
+}
+```
+
+The configuration-file location is owned by the Claude Desktop release you are
+using. Confirm it in the current client documentation, then restart the app.
+
+### Cursor or VS Code
+
+For clients with native streamable-HTTP support:
 
 ```json
 {
@@ -54,163 +83,100 @@ Add to `.cursor/mcp.json` or `.vscode/mcp.json`:
 }
 ```
 
----
+Some clients use `mcpServers` instead of `servers`. Follow the schema for the
+installed client version.
 
-### Method 2 — mcp-remote Bridge (for stdio-only clients)
+### Other native MCP clients
 
-For clients that require stdio transport (Claude Desktop, ChatGPT Codex CLI workarounds).
+Configure a streamable-HTTP server using the same endpoint. Managed clients
+normally set MCP headers and session behavior themselves. Custom clients should
+follow the protocol version reported by [`/health`](https://verifimind.ysenseai.org/health),
+not a protocol version copied from an old guide.
 
-#### Claude Code (CLI) — one command
+## Verify the connection
 
-```bash
-claude mcp add -s user verifimind -- npx -y mcp-remote https://verifimind.ysenseai.org/mcp/
-```
+### 1. Verify live health
 
-After this, restart Claude Code and type `/mcp` to see the 13 available tools.
-
-#### Claude Desktop
-
-Add to your config file:
-
-| OS | Config Path |
-|---|---|
-| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
-| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
-| Linux | `~/.config/Claude/claude_desktop_config.json` |
-
-```json
-{
-  "mcpServers": {
-    "verifimind": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://verifimind.ysenseai.org/mcp/"]
-    }
-  }
-}
-```
-
-Restart Claude Desktop after saving.
-
----
-
-### Method 3 — Direct HTTP (custom MCP clients)
-
-For any custom MCP client using direct HTTP:
-
-```json
-{
-  "mcpServers": {
-    "verifimind-genesis": {
-      "url": "https://verifimind.ysenseai.org/mcp/",
-      "transport": "streamable-http"
-    }
-  }
-}
-```
-
-For Python developers using the OpenAI Agents SDK:
-
-```python
-import asyncio
-from agents import Agent, Runner
-from agents.mcp import MCPServerStreamableHttp
-
-async def main():
-    async with MCPServerStreamableHttp(
-        name="VerifiMind Genesis",
-        params={"url": "https://verifimind.ysenseai.org/mcp/"},
-        cache_tools_list=True,
-    ) as server:
-        agent = Agent(
-            name="Validator",
-            instructions="Use VerifiMind tools to validate concepts.",
-            mcp_servers=[server],
-        )
-        result = await Runner.run(agent, "Use run_full_trinity to validate the concept 'AI-powered code review'")
-        print(result.final_output)
-
-asyncio.run(main())
-```
-
-`pip install openai-agents` required.
-
----
-
-## Verification
-
-After connecting, verify the server is working:
-
-### 1. Health Check
 ```bash
 curl https://verifimind.ysenseai.org/health
 ```
-Should return JSON with `"status": "healthy"`, `"version": "0.5.34"`, `"inference_mode": "live"`, and `"tools": 13`.
 
-### 2. Tools List
-Your MCP client should show **13 tools**:
-- **Trinity validation (4)** — `consult_agent_x`, `consult_agent_z`, `consult_agent_cs`, `run_full_trinity`
-- **Template library (6)** — `list_prompt_templates`, `get_prompt_template`, `export_prompt_template`, `register_custom_template`, `import_template_from_url`, `get_template_statistics`
-- **Coordination tools (3, new in v0.5.16)** — `coordination_handoff_create`, `coordination_handoff_read`, `coordination_team_status`
+Confirm:
 
-### 3. Test Query
-Try in your MCP client:
-> *"Use consult_agent_x to briefly analyze the AI validation market for MCP-based tools in 2026"*
+- `status` is healthy;
+- `inference_mode` is live;
+- `version` matches [Current Production Status](Current-Production-Status);
+- `tool_availability` reports 13 defined, 8 active, and 5 temporarily
+  unavailable;
+- routing, model-catalog status, and runtime-failover state are present.
 
-Or test the complete Trinity pipeline:
-> *"Use run_full_trinity to validate the concept of an AI-powered code review tool"*
+Do not treat a healthy endpoint as proof that every defined tool is callable.
 
----
+### 2. Inspect discovered tools
+
+The client should discover 13 schemas:
+
+- **4 active Trinity tools:** `consult_agent_x`, `consult_agent_z`,
+  `consult_agent_cs`, and `run_full_trinity`.
+- **4 active built-in template reads:** `list_prompt_templates`,
+  `get_prompt_template`, `export_prompt_template`, and
+  `get_template_statistics`.
+- **5 maintenance-denial schemas:** `register_custom_template`,
+  `import_template_from_url`, `coordination_handoff_create`,
+  `coordination_handoff_read`, and `coordination_team_status`.
+
+The five maintenance tools remain visible so clients do not silently lose
+schema compatibility. Calling one should produce its explicit temporary-
+unavailability response; it should not mutate or disclose data.
+
+### 3. Run a bounded test
+
+Start with one active tool:
+
+> Use `consult_agent_x` to identify three assumptions in this concept. Keep the
+> answer short and label uncertainty.
+
+Then test the complete flow:
+
+> Use `run_full_trinity` to review this concept. Do not save it to history.
+> Report any degraded or unavailable stage before summarizing the findings.
+
+## Privacy-conscious setup
+
+- `save_to_history` defaults to `false`; leave it false for confidential or
+  sensitive concepts.
+- A UUID is optional and is separate from aggregate-history opt-in.
+- BYOK credentials are request-scoped, but the selected provider receives the
+  material needed for that inference. Review that provider's terms and account
+  settings.
+- Do not paste credentials into a prompt, tracked file, issue, or discussion.
+- Read the live [Privacy Policy](https://verifimind.ysenseai.org/privacy) and
+  [Terms](https://verifimind.ysenseai.org/terms).
 
 ## Troubleshooting
 
-### Common Issues — Quick Reference
+| Symptom | Check |
+|---|---|
+| Redirect or silent connection failure | Configure the full `/mcp/` URL with trailing slash |
+| Client tries SSE-only transport | Select `streamable-http` or use the `mcp-remote` bridge |
+| Tools do not appear | Remove/re-add the server and clear the client's cached tool schema |
+| Five tools return maintenance errors | Expected current containment; use the eight active tools |
+| Coordination call returns a temporary-disabled error | Keep coordination state in your own private repository; no public shared namespace is available |
+| Custom-template mutation is denied | Use built-in template reads or manage custom templates locally |
+| Provider/model claim differs from this Wiki | Trust `/health`, `/setup`, and the server card |
+| `403` or timeout | Check network/proxy policy, then consult the repository troubleshooting guide |
 
-| Issue | Likely Cause | Solution |
-|---|---|---|
-| **308 / silent connection fail** | Missing trailing slash on `/mcp` | Use `/mcp/` (with trailing slash) |
-| **307 / wrong landing page** | Client pointed at `/` not `/mcp/` | Configure full path including `/mcp/` |
-| **406 Not Acceptable** | Missing dual Accept header | Send `Accept: application/json, text/event-stream` |
-| **Tools not showing** | Client cached old schema | Remove and re-add the MCP server connection |
-| **403 Forbidden** | Network-level OR Sentinel blocklist | Try different network; if still blocked, file Issue |
-| **Connection timeout** | Firewall / proxy | Check HTTPS access to `verifimind.ysenseai.org` |
-| **"Session expired"** | Ephemeral session by design | Reconnect — sessions are stateless |
-| **202 Accepted** | NOT an error — normal streamable-http response | No action needed; client should continue listening on SSE |
+For deeper transport diagnostics, use the
+[MCP Server Troubleshooting Guide](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/MCP_Server_Troubleshooting_Guide.md).
 
-### Full Troubleshooting Guide
+## MCP Registry
 
-See [`docs/MCP_Server_Troubleshooting_Guide.md`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/docs/MCP_Server_Troubleshooting_Guide.md) for detailed per-status-code diagnostics, client-specific notes (Codex CLI bug workaround, Smithery auth issue, etc.), and transport-type clarifications.
-
----
-
-## Official MCP Registry
-
-VerifiMind PEAS is listed on the official MCP Registry:
-[registry.modelcontextprotocol.io/?q=verifimind](https://registry.modelcontextprotocol.io/?q=verifimind)
-
-Current published version: **v3.11.0** (server.json), aligned with server **v0.5.34**.
+VerifiMind PEAS is listed in the
+[official MCP Registry](https://registry.modelcontextprotocol.io/?q=verifimind).
+The package version changes independently from the runtime version. Read it
+from the current [`server.json`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/server.json)
+instead of copying a number into setup instructions.
 
 ---
 
-## What you can do once connected
-
-The 13 tools let you:
-
-- Validate any concept through the **X → Z → CS Trinity** (innovation + ethics + security in one call)
-- Run **per-agent BYOK** — mix Gemini + Claude + GPT across the three agents in one Trinity call
-- Browse and apply the **prompt template library** (X / Z / CS agent templates, taggable, versioned)
-- Use the **MACP coordination layer** to create / read handoffs between AI agents in multi-agent FLYWHEEL workflows
-- Read live methodology context from **Resources** (Genesis Master Prompt v4.2, validation history, project metadata)
-
-Full features documentation: [MCP_SERVER_FEATURES.md](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/MCP_SERVER_FEATURES.md)
-
----
-
-## Phase 90 Context
-
-This server is in **Phase 90 "Adoption First"** — monetization is on STANDBY. The pricing surface that earlier versions of this guide referenced (Pioneer $9/month tier) is no longer active. All 13 tools are free, and the Beta v0.6.0 milestone has been redefined as the [Evaluation Roadmap M0 + M1](https://verifimind.ysenseai.org/research/evaluation-roadmap) (credibility milestone, NOT commercial milestone).
-
-If you want to help build the labeled evaluation dataset for the methodology (Evaluation Roadmap M2), [register as an Early Adopter](https://verifimind.ysenseai.org/register) — UUID-only, consent-first, opt out anytime.
-
----
-
-*[← Back to Home](Home)*
+[← Home](Home) · [Tool reference](MCP-Tools-Reference) · [BYOK](BYOK-Guide)

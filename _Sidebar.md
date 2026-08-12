@@ -1,34 +1,37 @@
-### VerifiMind™ PEAS Wiki
+### VerifiMind PEAS Wiki
 
-**Getting Started**
+**Start Here**
 - [Home](Home)
+- [Current Production Status](Current-Production-Status)
 - [Installation](Installation)
-- [BYOK Guide](BYOK-Guide)
-- [Early Adopter Program](Early-Adopter-Program)
 
-**Research** 🆕
-- [Validation Paradox](https://verifimind.ysenseai.org/research/paradox)
-- [Evaluation Roadmap v1.0](https://verifimind.ysenseai.org/research/evaluation-roadmap)
-- [Cowork Analysis](https://verifimind.ysenseai.org/research/cowork)
-- [Research Library](https://verifimind.ysenseai.org/library)
-
-**Methodology**
-- [Genesis Methodology](Genesis-Methodology)
-- [Architecture](Architecture)
-- [AI Council](AI-Council)
+**Operator Playbook**
 - [MCP Tools Reference](MCP-Tools-Reference)
+- [BYOK Guide](BYOK-Guide)
+- [Early Adopter & Registration](Early-Adopter-Program)
 
-**Project**
-- [Metrics Dashboard](Metrics-Dashboard)
-- [Roadmap](Roadmap)
-- [Publications](Publications)
+**Textbook**
+- [Genesis Methodology](Genesis-Methodology)
+- [AI Council & Public Runtime](AI-Council)
+- [Architecture](Architecture)
 
-**Transparency** 🆕
+**Trust & Transparency**
 - [Public Statements](Public-Statements)
 - [Statement 001 — Trinity Integrity](Statement-001-Trinity-Integrity)
+- [Live Health](https://verifimind.ysenseai.org/health)
+- [Terms](https://verifimind.ysenseai.org/terms)
+- [Privacy](https://verifimind.ysenseai.org/privacy)
 
-**Links**
-- [GitHub Repo](https://github.com/creator35lwb-web/VerifiMind-PEAS)
-- [Landing Page](https://verifimind.ysenseai.org)
-- [Live Server](https://verifimind.ysenseai.org/health)
+**Evidence & Research**
+- [Evaluation Roadmap v1.0](https://verifimind.ysenseai.org/research/evaluation-roadmap)
+- [Validation Paradox](https://verifimind.ysenseai.org/research/paradox)
+- [Publications](Publications)
+- [Metrics Reports](Metrics-Dashboard)
+- [Roadmap](Roadmap)
+- [Research Library](https://verifimind.ysenseai.org/library)
+
+**Project Links**
+- [GitHub Repository](https://github.com/creator35lwb-web/VerifiMind-PEAS)
+- [Releases](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases)
 - [Discussions](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)
+- [Live Setup](https://verifimind.ysenseai.org/setup)

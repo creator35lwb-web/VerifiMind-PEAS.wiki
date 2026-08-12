@@ -1,199 +1,144 @@
-# Early Adopter Program — v0.5.12 "Polar Integration"
+# Early Adopter and Registration Guide
 
-> **Join the VerifiMind™ PEAS Early Adopter program and get 3 months free access to v0.6.0-Beta when it launches.**
+Registration is an optional way to receive a UUID, participate in feedback, and
+use registered-tier service controls. It is not required to use the eight
+active hosted tools.
 
----
+## No paid-access or free-period promise
 
-## What Is the Early Adopter Program?
+The Early Adopter program does **not** promise a future paid Beta, a three- or
+six-month free-access period, or an entitlement to tools that are unavailable
+for security maintenance.
 
-The Early Adopter (EA) program gives users who register now **priority access and 3 months free** of the upcoming v0.6.0-Beta release. In return, your feedback directly shapes what we build next.
+The active tools remain free under the Core Tools Always Free pledge.
+Registration may affect health-protection rate limits or feedback-cohort
+participation, but it does not turn the five unavailable tools on.
 
-Registration is **consent-first** (Z-Protocol v1.1 compliant): you explicitly agree to the Terms & Conditions and Privacy Policy before anything is stored. Only email is required. Everything else is optional.
+Check current terms and availability at:
 
----
+- [`/register`](https://verifimind.ysenseai.org/register)
+- [`/setup`](https://verifimind.ysenseai.org/setup)
+- [`/health`](https://verifimind.ysenseai.org/health)
+- [Current Production Status](Current-Production-Status)
 
-## How to Register
+## Choose the minimum identity you need
 
-### Option A — Web Form (Recommended)
+### Anonymous use
 
-Visit the registration page directly in your browser:
+Use the active tools without a UUID. Normal service-security and rate-limit
+logs still apply, but no UUID-linked usage metadata is requested.
 
-**[https://verifimind.ysenseai.org/register](https://verifimind.ysenseai.org/register)**
+### Lightweight registration
 
-The form guides you through:
-1. Enter your email (required) and name (optional)
-2. Share feedback about yourself — new user, returning user, or recommendation (optional)
-3. Check the **Terms & Conditions** box (required)
-4. Check the **Privacy Policy** box (required)
-5. Optionally opt-in to product update emails
-6. Click **Join Early Adopter Program**
+Use the current [registration page](https://verifimind.ysenseai.org/register)
+to create a pseudonymous UUID after accepting the live policies. Optional
+profile fields should be left blank unless they are useful to you.
 
-On success, you'll receive a **UUID** — your Early Adopter access key. **Save it.** You'll need it to check your status and claim v0.6.0-Beta access.
+Save the UUID securely. It is an identifier, not a password, and should not be
+posted in an issue, discussion, screenshot, or public transcript.
 
----
+### Feedback-cohort participation
 
-### Option B — API (Direct / Programmatic)
+The service may offer an Early Adopter or Pilot feedback cohort. Cohort capacity,
+fields, and benefits are operational facts owned by the live registration
+surface and Terms. Do not rely on a historical launch announcement for current
+eligibility.
 
-```bash
-curl -X POST https://verifimind.ysenseai.org/early-adopters/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "your@email.com",
-    "name": "Your Name",
-    "tc_accepted": true,
-    "privacy_acknowledged": true,
-    "updates_consent": false,
-    "feedback": "Optional: tell us about yourself",
-    "feedback_type": "new_user"
-  }'
-```
+## What a UUID changes
 
-**Required fields:**
+Supplying `user_uuid` on a tool call is optional and separate from
+`save_to_history`.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `email` | string | Your email address |
-| `tc_accepted` | boolean | Must be `true` — you accept the Terms & Conditions v1.0 |
-| `privacy_acknowledged` | boolean | Must be `true` — you acknowledge the Privacy Policy v2.0 |
+Depending on the live policy and selected tier, a UUID can be used for:
 
-**Optional fields:**
+- pseudonymous rate-limit classification;
+- a personal usage/status surface;
+- bounded UUID-linked validation metadata;
+- feedback and consent records.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `name` | string | Your display name (max 100 chars) |
-| `feedback` | string | Tell us about yourself (max 1000 chars) |
-| `feedback_type` | string | `new_user` \| `returning_user` \| `issue` \| `recommendation` \| `general` |
-| `updates_consent` | boolean | Receive product update emails (default: `false`) |
+Omitting a UUID avoids UUID-linked metadata but does not disable ordinary
+security, request, or provider processing.
 
-**Successful response (HTTP 201):**
+## Aggregate history is a separate choice
 
-```json
-{
-  "uuid": "019d189e-ff43-727f-89bc-30eedefd5cf6",
-  "email_masked": "y***@example.com",
-  "tier": "early_adopter",
-  "registered_at": "2026-03-23T04:00:00.000000+00:00",
-  "benefits_free_until": "2026-06-22T04:00:00.000000+00:00",
-  "tc_version": "1.0",
-  "privacy_version": "1.0",
-  "message": "Welcome to the VerifiMind-PEAS Early Adopter program! ...",
-  "opt_out_url": "/early-adopters/optout/019d189e-...",
-  "feedback_received": false
-}
-```
+`run_full_trinity` defaults `save_to_history` to `false`.
 
-> **Idempotent:** Registering with the same email twice returns your existing UUID — no duplicate records are created.
+If explicitly enabled, aggregate history is shared within the service instance,
+bounded to the newest 20 opt-in results, and has no guaranteed fixed time-based
+retention period. It is cleared when the instance is replaced. Exception-
+incomplete Trinity runs are not written to it.
 
----
+Leave `save_to_history=false` for sensitive or confidential concepts. A UUID
+does not make aggregate history private or owner-scoped.
 
-## Check Your EA Status
+## Consent and policy versions
 
-Once registered, check your status any time using your UUID:
+Do not copy policy version numbers from this Wiki into a client. Registration
+must bind to the versions and effective dates returned by the live service:
 
-```bash
-curl https://verifimind.ysenseai.org/early-adopters/status/{your-uuid}
-```
+- [Terms](https://verifimind.ysenseai.org/terms)
+- [Privacy Policy](https://verifimind.ysenseai.org/privacy)
 
-Response:
+The policies explain:
 
-```json
-{
-  "uuid": "019d189e-ff43-727f-89bc-30eedefd5cf6",
-  "tier": "early_adopter",
-  "registered_at": "2026-03-23T04:00:00.000000+00:00",
-  "benefits_free_until": "2026-06-22T04:00:00.000000+00:00",
-  "status": "active",
-  "updates_consent": false
-}
-```
+- required and optional registration data;
+- hosted and BYOK provider processing;
+- cross-border processing;
+- UUID-linked metadata and aggregate-history behavior;
+- retention and security logging;
+- access, correction, deletion, withdrawal, and contact channels.
 
----
+“Z-Protocol” is an internal design framework. It is not a claim that the service
+is certified compliant with GDPR, PDPA, or any other law. Legal sufficiency and
+statutory questions require qualified counsel.
 
-## Submit Feedback
+## Feedback
 
-Registered EAs and anonymous users can submit feedback at any time:
+Use the live registration/feedback surface or
+[GitHub Discussions](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions)
+for general product feedback.
 
-```bash
-curl -X POST https://verifimind.ysenseai.org/early-adopters/feedback \
-  -H "Content-Type: application/json" \
-  -d '{
-    "content": "Your feedback here",
-    "feedback_type": "recommendation",
-    "uuid": "your-ea-uuid-optional"
-  }'
-```
+Do not include personal data, credentials, UUIDs, confidential concepts, or
+security-sensitive details in a public discussion. Security or privacy concerns
+should use the private contact channel listed in
+[Public Statements](Public-Statements).
 
-`feedback_type` options: `feedback` | `issue` | `recommendation` | `general`
+## Opt out and request deletion
 
----
+Use the current [opt-out page](https://verifimind.ysenseai.org/optout) or the
+documented API route with your UUID.
 
-## Opt Out & Data Deletion
+The current policy targets remaining personal data for purge within seven
+business days, subject to stated legal/security holds. If account storage is
+unavailable, the service must not manufacture success: it returns an explicit
+unprocessed response and asks the user to retry or use the private policy
+contact.
 
-You can opt out and request full data deletion at any time — no questions asked.
+Always verify the live policy before making a retention or deletion
+representation.
 
-### Option A — Web Form
+## Current service availability
 
-Visit: **[https://verifimind.ysenseai.org/optout](https://verifimind.ysenseai.org/optout)**
+Registration does not alter the global tool-containment contract:
 
-Enter your UUID, confirm, and click **Request Data Deletion**.
+- **13 tools defined**
+- **8 active**
+- **5 temporarily unavailable**
 
-### Option B — API
+The unavailable set consists of custom-template mutation (2) and public
+coordination (3). There is no registered, Early Adopter, Pilot, or anonymous
+path around that containment.
 
-```bash
-curl -X POST https://verifimind.ysenseai.org/early-adopters/optout/{your-uuid} \
-  -H "Content-Length: 0"
-```
+## Historical context
 
-**What happens:**
-- Status is immediately set to `deletion_requested`
-- PII fields (email, name) are nullified immediately
-- Full record is purged within **7 business days**
-- Your UUID will no longer grant EA benefits after deletion completes
-- The free Trinity validation tier (v0.5.12+) remains available without registration
+The original program launched in an earlier release and its announcement
+remains useful as history:
+
+[Discussion #100 — Early Adopter launch](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/100)
+
+It is not the source of current benefits, policy versions, availability, or
+API behavior.
 
 ---
 
-## Policies
-
-| Document | Link |
-|----------|------|
-| Privacy Policy v2.0 | [verifimind.ysenseai.org/privacy](https://verifimind.ysenseai.org/privacy) |
-| Terms & Conditions v1.0 | [verifimind.ysenseai.org/terms](https://verifimind.ysenseai.org/terms) |
-
----
-
-## EA Benefits Summary
-
-| Benefit | Details |
-|---------|---------|
-| **v0.6.0-Beta access** | 3 months free when Beta launches |
-| **Priority feedback** | Your input shapes feature priority |
-| **UUID access key** | Persistent identifier across versions |
-| **Z-Protocol protection** | Consent-first, data minimization, GDPR right to erasure |
-
----
-
-## Technical Details (Z-Protocol v1.1 Compliance)
-
-The Early Adopter registration system is built under **Z-Protocol v1.1** — VerifiMind's internal ethics and consent framework:
-
-- **Consent-first**: Both T&C and Privacy Policy must be explicitly accepted before data is stored
-- **Data minimization**: Only email is required; feedback is never linked to email in storage
-- **Right to erasure**: Opt-out is accessible without authentication; PII nullified immediately on request
-- **Transparency**: Consent timestamps, policy versions, and benefit expiry are all stored and returned
-- **UUIDv7**: Timestamp-ordered UUIDs used as access keys (never store passwords)
-- **Idempotency**: Same email always returns the same UUID — no silent duplicates
-
-Storage: Google Cloud Firestore (GCP project `ysense-platform-v4-1`)
-
----
-
-## Announcement
-
-Read the v0.5.12 "Polar Integration" release announcement:
-**[GitHub Discussion #100 — v0.5.12 "Polar Integration" Released](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/100)**
-
----
-
-*Early Adopter Program — v0.5.12 "Polar Integration" (launched March 2026)*
-*Z-Protocol v1.1 compliant | GDPR | PDPA (SG)*
+[← Home](Home) · [Installation](Installation) · [Public Statements](Public-Statements)
